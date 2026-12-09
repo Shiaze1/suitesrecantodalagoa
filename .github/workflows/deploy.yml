@@ -46,13 +46,3 @@ jobs:
           SRL_LIBERAR_PRODUCAO: "sim"
         run: |
           if [ "${{ inputs.destino || 'production' }}" = "production" ]; then npm run deploy; else npm run deploy:staging; fi
-      - name: Segredos do Worker (opcionais, só se cadastrados no GitHub)
-        if: inputs.destino != 'staging'
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          META_CAPI_TOKEN: ${{ secrets.META_CAPI_TOKEN }}
-          ADMIN_SENHA: ${{ secrets.ADMIN_SENHA }}
-        run: |
-          if [ -n "$META_CAPI_TOKEN" ]; then printf '%s' "$META_CAPI_TOKEN" | npx wrangler secret put META_CAPI_TOKEN; fi
-          if [ -n "$ADMIN_SENHA" ]; then printf '%s' "$ADMIN_SENHA" | npx wrangler secret put ADMIN_SENHA; fi

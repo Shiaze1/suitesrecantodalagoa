@@ -2,5 +2,4 @@ Pedido de publicação em produção autorizado pelo proprietário.
 1 - 2026-12-09: primeira publicação (pagamentos desligados, vendas fechadas).
 2 - 2026-12-09: página inicial no modelo aprovado (Pepê Recanto da Lagoa).
 3 - 2026-12-09: topo no estilo HUD com fotos em rotação, fundo animado da lagoa, tudo editável no painel.
-4 - 2026-12-09: Meta Pixel com consentimento e API de Conversões (InitiateCheckout e Purchase).
-5 - 2026-12-09: remove o Pixel da Meta (o ID era do site de passagens); estrutura mantida sem ID.
+6 - 2026-12-09: desfaz a instalação do Meta Pixel neste site (era do site de passagens).

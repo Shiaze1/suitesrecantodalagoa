@@ -69,7 +69,7 @@ export default async function Site() {
         <Bloco titulo="Privacidade e medição">
           <div className="grid gap-3 sm:grid-cols-2">
             <T s={s} k="encarregadoDados" rotulo="Encarregado de dados (LGPD) — nome e contato" className="sm:col-span-2" />
-            <T s={s} k="googleAnalyticsId" rotulo="Google Analytics (G-…)" dica="Guardado, mas ainda não carregado: exige banner de consentimento (pendência)." /><T s={s} k="metaPixelId" rotulo="Meta Pixel (ID)" dica="Carregado em todas as páginas depois que o visitante aceita os cookies. Vazio = usa o ID configurado no servidor. O token da API de Conversões fica só no segredo META_CAPI_TOKEN da Cloudflare." />
+            <T s={s} k="googleAnalyticsId" rotulo="Google Analytics (G-…)" dica="Guardado, mas ainda não carregado: exige banner de consentimento (pendência)." /><T s={s} k="metaPixelId" rotulo="Meta Pixel" dica="Guardado, mas ainda não carregado (exige consentimento)." />
             <T s={s} k="searchConsole" rotulo="Verificação do Search Console (código)" />
           </div>
         </Bloco>

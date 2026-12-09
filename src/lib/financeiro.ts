@@ -1,6 +1,5 @@
 import "server-only";
 import { auditar, SISTEMA } from "./auditoria";
-import { enviarEventoServidor } from "./meta";
 import { banco, obterConfigReservas } from "./db";
 import { ambiente, enderecoSiteObrigatorio } from "./env";
 import { agoraISO, executar, todas, uma } from "./motor/bd";
@@ -23,11 +22,7 @@ async function estornador(): Promise<Estornador | null> {
 export async function processarEfeitos(efeitos: Efeito[]) {
   for (const e of efeitos) {
     await auditar(SISTEMA, `pagamento.${e.tipo}`, `reserva ${e.reservaId}`, undefined, e);
-    if (e.tipo === "confirmada") {
-      await notificar("confirmacao", e.reservaId);
-      // Meta: Purchase pelo servidor (essencial no Pix, confirmado por webhook), com o mesmo event_id do navegador.
-      await enviarEventoServidor("Purchase", e.reservaId).catch((x) => console.error("[meta] purchase", x));
-    }
+    if (e.tipo === "confirmada") await notificar("confirmacao", e.reservaId);
     else if (e.tipo === "pagamento_recebido") await notificar("pagamento_aprovado", e.reservaId, String(e.valor));
     else if (e.tipo === "sem_disponibilidade") await notificar("sem_disponibilidade", e.reservaId);
     else if (e.tipo === "estorno_concluido") await notificar("estorno", e.reservaId, String(e.valor));
