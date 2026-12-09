@@ -124,3 +124,11 @@ export async function cancelarDespesa(_: Estado, fd: FormData): Promise<Estado> 
     return "Despesa cancelada.";
   });
 }
+
+export async function conciliarAgora(_: Estado, _fd: FormData): Promise<Estado> {
+  return alterar("financeiro.estornar", "financeiro.conciliar", async () => {
+    const { conciliar } = await import("@/lib/financeiro");
+    const r = await conciliar(100);
+    return r.length ? `Conciliação: ${r.slice(0, 8).join("; ")}${r.length > 8 ? "…" : ""}` : "Conciliação concluída: nada a atualizar.";
+  });
+}
