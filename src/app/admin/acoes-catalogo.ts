@@ -2,7 +2,7 @@
 
 import { sincronizarIcal } from "@/lib/automacoes";
 import { banco } from "@/lib/db";
-import { enderecoSite } from "@/lib/env";
+import { enderecoSiteObrigatorio } from "@/lib/env";
 import { lerReais } from "@/lib/format";
 import { dataValida, noitesDoPeriodo } from "@/lib/hospedagem/datas";
 import { agoraISO, executar, gerarToken, lote, sha256, todas, uma, type Instrucao } from "@/lib/motor/bd";
@@ -307,7 +307,7 @@ export async function gerarLinkIcal(_: Estado, fd: FormData): Promise<Estado> {
     const token = gerarToken(24);
     await executar(await banco(), "INSERT INTO links_ical (token_hash, suite_id, descricao, criado_em) VALUES (?, ?, ?, ?)", await sha256(token), suite, txt(fd, "descricao", 100), agoraISO());
     ctx.alvo = `suite ${suite}`;
-    return `Link gerado (copie agora; ele não será exibido novamente): ${await enderecoSite()}/api/ical/${token}.ics`;
+    return `Link gerado (copie agora; ele não será exibido novamente): ${await enderecoSiteObrigatorio()}/api/ical/${token}.ics`;
   });
 }
 

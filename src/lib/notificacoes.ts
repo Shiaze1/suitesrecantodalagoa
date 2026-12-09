@@ -46,7 +46,14 @@ export async function notificar(tipo: TipoModelo, reservaId: number, extra = "")
   if (ja?.status === "enviado" || ja?.status === "ignorado" || (ja && ja.tentativas >= 5)) return `já processada (${ja.status})`;
   const modelos = await lerModelos();
   const m = modelos[tipo];
-  const v = await valoresDaReserva(r);
+  let v: Awaited<ReturnType<typeof valoresDaReserva>>;
+  try {
+    v = await valoresDaReserva(r);
+  } catch (e) {
+    // Ex.: ENDERECO_SITE ausente em produção. Nunca derruba o fluxo da reserva; fica registrado no log.
+    console.error("[notificacoes] não montou a mensagem", chave, e);
+    return `falhou: ${e instanceof Error ? e.message : e}`;
+  }
   const assunto = aplicarModelo(m.assunto, v).slice(0, 200);
   const texto = aplicarModelo(m.corpo, v);
   const agora = agoraISO();

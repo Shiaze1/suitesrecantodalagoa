@@ -1,7 +1,7 @@
 import "server-only";
 import { auditar, SISTEMA } from "./auditoria";
 import { banco, obterConfigReservas } from "./db";
-import { ambiente, enderecoSite } from "./env";
+import { ambiente, enderecoSiteObrigatorio } from "./env";
 import { agoraISO, executar, todas, uma } from "./motor/bd";
 import { aplicarDetalhe, criarPagamentoPendente, falharCobranca, pagamentosDaReserva, registrarCobranca, registrarPagamentoManual, solicitarEstorno, type Efeito, type Estornador, type Metodo, type Pagamento } from "./motor/pagamentos";
 import { buscarReserva } from "./motor/reservas";
@@ -63,15 +63,16 @@ export async function iniciarPagamentoOnline(codigo: string, metodo: "pix" | "ca
   if (reaproveitar) return { ok: true, pagamento: reaproveitar };
 
   let prov;
+  let site: string;
   try {
     prov = await provedor();
+    site = await enderecoSiteObrigatorio();
   } catch (e) {
     return { ok: false, erro: e instanceof Error ? e.message : "Pagamento indisponível." };
   }
   const minutos = metodo === "pix" ? cfg.minutosBloqueioPix : cfg.minutosBloqueioCartao;
   const expiraCobranca = pendenteDeReserva && r.expiraEm ? new Date(r.expiraEm) : new Date(Date.now() + minutos * 60_000);
   const p = await criarPagamentoPendente(db, { reservaId: r.id, codigo: r.codigo, provedor: prov.simulado ? "simulado" : "mercadopago", metodo, finalidade, valor, parcelas, expiraEm: expiraCobranca.toISOString(), por: "site" });
-  const site = await enderecoSite();
   const notificacao = /^https:\/\//.test(site) ? `${site}/api/webhooks/mercadopago` : undefined;
   const descricao = `Hospedagem ${r.codigo} · ${r.noites} noite(s) · Pepe Suítes`;
   const pagador = { nome: r.hospede.nome, email: r.hospede.email, documento: r.hospede.documento };

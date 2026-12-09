@@ -1,7 +1,7 @@
 import "server-only";
 import { cookies } from "next/headers";
 import { banco } from "./db";
-import { enderecoSite } from "./env";
+import { enderecoSiteObrigatorio } from "./env";
 import { gravarConfigBruta, lerConfigBruta } from "./motor/bd";
 
 // Acesso do hóspede à própria reserva SEM conta: link assinado (HMAC do código com segredo
@@ -24,7 +24,7 @@ export async function tokenReserva(codigo: string) {
 }
 
 export async function linkReserva(codigo: string, caminho = "") {
-  return `${await enderecoSite()}/reserva/${codigo}${caminho}?t=${await tokenReserva(codigo)}`;
+  return `${await enderecoSiteObrigatorio()}/reserva/${codigo}${caminho}?t=${await tokenReserva(codigo)}`;
 }
 
 const nomeCookie = (codigo: string) => `pepe_r_${codigo.toUpperCase()}`;

@@ -322,6 +322,7 @@ export async function pendenciasPagamento(): Promise<string[]> {
   const e = await lerEnv();
   const amb = await ambiente();
   const f: string[] = [];
+  if (amb === "producao" && !e.ENDERECO_SITE?.trim()) f.push("Falta ENDERECO_SITE (endereço oficial do site): cobranças bloqueadas.");
   if (e.PAGAMENTO_PROVEDOR !== "mercadopago") f.push(amb === "producao" ? "PAGAMENTO_PROVEDOR não é mercadopago: cobranças bloqueadas." : "Pagamentos em modo simulado (nenhuma cobrança real).");
   else {
     if (!e.MERCADOPAGO_ACCESS_TOKEN) f.push("Falta MERCADOPAGO_ACCESS_TOKEN.");

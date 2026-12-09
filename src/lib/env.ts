@@ -35,5 +35,14 @@ export async function enderecoSite(): Promise<string> {
   const e = await lerEnv();
   const v = e.ENDERECO_SITE?.trim().replace(/\/+$/, "");
   if (v) return v;
-  return (await ambiente()) === "producao" ? "https://pepesuites.com.br" : "http://localhost:3000";
+  // Sem endereço configurado não se presume domínio algum (nenhum domínio foi registrado ainda).
+  return "http://localhost:3000";
+}
+
+// Para cobranças, links seguros e e-mails: em produção, ENDERECO_SITE é obrigatório (falha fechada).
+export async function enderecoSiteObrigatorio(): Promise<string> {
+  const e = await lerEnv();
+  const v = e.ENDERECO_SITE?.trim().replace(/\/+$/, "");
+  if (!v && (await ambiente()) === "producao") throw new Error("ENDERECO_SITE não configurado: links e cobranças bloqueados até definir o endereço oficial.");
+  return v || "http://localhost:3000";
 }
