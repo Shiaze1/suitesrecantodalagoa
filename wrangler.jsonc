@@ -1,0 +1,43 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Projeto Pepe Suítes — recursos EXCLUSIVOS. Nunca aponte para recursos do Viagens Certas
+  // (worker "passagens", banco "passagens", bucket "passagens-imagens"): scripts/guarda-recursos.mjs bloqueia.
+  "name": "pepe-suites",
+  "main": "worker.ts",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "placement": { "mode": "smart" },
+  "vars": { "AMBIENTE": "producao", "FUSO_COMERCIAL": "America/Sao_Paulo" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "pepe-suites-db",
+      // Preencher após `npx wrangler d1 create pepe-suites-db` (ver CLOUDFLARE.md).
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [{ "binding": "MIDIA", "bucket_name": "pepe-suites-media" }],
+  // A cada 15 minutos: expira bloqueios vencidos, concilia pagamentos e envia lembretes (idempotente).
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "observability": { "enabled": true },
+  "env": {
+    "staging": {
+      "name": "pepe-suites-staging",
+      "vars": { "AMBIENTE": "homologacao", "FUSO_COMERCIAL": "America/Sao_Paulo" },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "pepe-suites-db-staging",
+          "database_id": "00000000-0000-0000-0000-000000000000",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "r2_buckets": [{ "binding": "MIDIA", "bucket_name": "pepe-suites-media-staging" }],
+      "triggers": { "crons": ["*/15 * * * *"] }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+# dependências
+/node_modules
+.pnp
+.pnp.*
+
+# build
+/.next/
+/out/
+/build
+/.open-next
+/coverage
+*.tsbuildinfo
+next-env.d.ts
+
+# cloudflare / wrangler (bancos locais e caches)
+.wrangler
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+# segredos e dados — NUNCA versionar
+.env*
+!.env.example
+*.pem
+*.key
+*.sql.gz
+backup*.sql
+*.sqlite
+*.sqlite3
+*.db
+*.7z
+*.zip
+
+# logs
+*.log
+npm-debug.log*
+
+# sistema
+.DS_Store
+Thumbs.db

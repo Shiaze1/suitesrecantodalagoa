@@ -1,0 +1,12 @@
+# Copie para .dev.vars (nunca versionado). Valores de DESENVOLVIMENTO apenas.
+AMBIENTE=desenvolvimento
+ADMIN_SENHA=troque-esta-senha-local
+ENDERECO_SITE=http://localhost:3000
+# Pagamento: sem estas linhas, só o modo de teste (simulado) funciona — e apenas fora de produção.
+# PAGAMENTO_PROVEDOR=mercadopago
+# MERCADOPAGO_ACCESS_TOKEN=TEST-...
+# MERCADOPAGO_WEBHOOK_SECRET=...
+# MERCADOPAGO_CONTA_ID=123456789   # id da conta recebedora (collector_id) — validado em cada pagamento
+# E-mail transacional (Resend)
+# RESEND_API_KEY=re_...
+# EMAIL_REMETENTE="Pepe Suítes <reservas@SEU-DOMINIO>"
