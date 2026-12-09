@@ -18,16 +18,18 @@ const LINKS = [
 export function Cabecalho({ nome, slogan, logo, transparente }: { nome: string; slogan: string; logo: string | null; transparente: boolean }) {
   const caminho = usePathname();
   const [rolou, setRolou] = useState(false);
-  const [aberto, setAberto] = useState(false);
+  // Menu móvel aberto vale só para a página em que foi aberto (fecha sozinho ao navegar).
+  const [abertoEm, setAbertoEm] = useState<string | null>(null);
+  const aberto = abertoEm === caminho;
+  const setAberto = (v: boolean | ((a: boolean) => boolean)) => setAbertoEm((atual) => ((typeof v === "function" ? v(atual === caminho) : v) ? caminho : null));
   const sobreHero = transparente && caminho === "/" && !rolou && !aberto;
 
   useEffect(() => {
     const f = () => setRolou(window.scrollY > 40);
-    f();
+    requestAnimationFrame(f);
     window.addEventListener("scroll", f, { passive: true });
     return () => window.removeEventListener("scroll", f);
   }, []);
-  useEffect(() => setAberto(false), [caminho]);
 
   return (
     <header

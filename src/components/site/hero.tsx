@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
 type Props = {
   tipo: "gradiente" | "imagem" | "carrossel" | "video";
@@ -16,16 +16,19 @@ type Props = {
   children: React.ReactNode;
 };
 
+const CONSULTA = "(prefers-reduced-motion: reduce)";
+function assinarMovimento(f: () => void) {
+  const m = window.matchMedia(CONSULTA);
+  m.addEventListener("change", f);
+  return () => m.removeEventListener("change", f);
+}
+
 const ALTURAS = { media: "min-h-[70vh]", alta: "min-h-[85vh]", tela: "min-h-svh" };
 
 // Hero da página inicial. Vídeo nunca toca com som; com "reduzir movimento" vira imagem estática.
 export function Hero({ tipo, imagens, imagemMobile, video, poster, transicaoSeg, escurecimento, desfoque, posicao, altura, children }: Props) {
   const [i, setI] = useState(0);
-  const [reduzir, setReduzir] = useState(false);
-  useEffect(() => {
-    const m = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduzir(m.matches);
-  }, []);
+  const reduzir = useSyncExternalStore(assinarMovimento, () => window.matchMedia(CONSULTA).matches, () => false);
   useEffect(() => {
     if (tipo !== "carrossel" || imagens.length < 2 || reduzir) return;
     const t = setInterval(() => setI((x) => (x + 1) % imagens.length), Math.max(4, transicaoSeg) * 1000);
@@ -47,7 +50,7 @@ export function Hero({ tipo, imagens, imagemMobile, video, poster, transicaoSeg,
           fotos.map((f, k) => (
             <picture key={f.src}>
               {k === 0 && imagemMobile && <source media="(max-width: 640px)" srcSet={imagemMobile} />}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
+              { }
               <img
                 src={f.src}
                 alt={k === i ? f.alt : ""}

@@ -3,7 +3,7 @@
 import { startTransition, useActionState, useRef, useState, type ReactNode } from "react";
 
 export type Estado = { ok?: string; erro?: string; confirmar?: string };
-type Props = { acao: (anterior: Estado, dados: FormData) => Promise<Estado>; children: ReactNode; botao?: string; className?: string; perigo?: boolean; confirmarTexto?: string };
+type Props = { acao: (anterior: Estado, dados: FormData) => Promise<Estado>; children?: ReactNode; botao?: string; className?: string; perigo?: boolean; confirmarTexto?: string };
 
 // Formulário do painel: envia sem limpar os campos, mostra o resultado e trata pedidos de confirmação.
 export function FormAdmin({ acao, children, botao = "Salvar", className = "", perigo, confirmarTexto }: Props) {
