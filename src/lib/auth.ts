@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { cache } from "react";
 import { banco } from "./db";
 import { ambiente, lerEnv } from "./env";
-import { executar, gravarConfigBruta, lerConfigBruta, uma } from "./motor/bd";
+import { executar, segredoPersistente, uma } from "./motor/bd";
 import { permissoesDe, pode, type Papel, type Permissao } from "./permissoes";
 
 // Autenticação do painel (reaproveitada do projeto base e reforçada):
@@ -37,12 +37,7 @@ export class SemSenhaConfigurada extends Error {}
 export type Usuario = { id: number; nome: string; login: string; email: string | null; papel: Papel; permissoes: Permissao[]; ultimoAcesso: string | null };
 
 async function segredoSessao(): Promise<string> {
-  const db = await banco();
-  const atual = await lerConfigBruta<{ segredo?: string }>(db, "auth");
-  if (atual?.segredo) return atual.segredo;
-  const segredo = aleatorio(32);
-  await gravarConfigBruta(db, "auth", { ...(atual ?? {}), segredo });
-  return segredo;
+  return segredoPersistente(await banco(), "sessao");
 }
 
 async function chaveSessao() {

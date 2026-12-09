@@ -68,3 +68,11 @@ export async function sha256(texto: string) {
   const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
   return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
+
+// Segredo gerado uma única vez por instalação (atômico: o primeiro a gravar vence; os demais leem o mesmo).
+export async function segredoPersistente(db: BD, nome: string): Promise<string> {
+  const novo = [...crypto.getRandomValues(new Uint8Array(32))].map((b) => b.toString(16).padStart(2, "0")).join("");
+  await executar(db, "INSERT INTO config (chave, valor, atualizado_em) VALUES (?, ?, ?) ON CONFLICT (chave) DO NOTHING", `segredo:${nome}`, JSON.stringify(novo), agoraISO());
+  const r = await uma<{ valor: string }>(db, "SELECT valor FROM config WHERE chave = ?", `segredo:${nome}`);
+  return JSON.parse(r!.valor) as string;
+}

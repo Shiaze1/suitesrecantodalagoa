@@ -2,19 +2,14 @@ import "server-only";
 import { cookies } from "next/headers";
 import { banco } from "./db";
 import { enderecoSiteObrigatorio } from "./env";
-import { gravarConfigBruta, lerConfigBruta } from "./motor/bd";
+import { segredoPersistente } from "./motor/bd";
 
 // Acesso do hóspede à própria reserva SEM conta: link assinado (HMAC do código com segredo
 // exclusivo do projeto) ou consulta por código + e-mail, que grava um cookie httpOnly por reserva.
 // Códigos são aleatórios (~49 bits) e a consulta tem limite de tentativas: inviável enumerar.
 
 async function segredo() {
-  const db = await banco();
-  const atual = await lerConfigBruta<{ segredoReservas?: string }>(db, "auth");
-  if (atual?.segredoReservas) return atual.segredoReservas;
-  const s = [...crypto.getRandomValues(new Uint8Array(32))].map((b) => b.toString(16).padStart(2, "0")).join("");
-  await gravarConfigBruta(db, "auth", { ...(atual ?? {}), segredoReservas: s });
-  return s;
+  return segredoPersistente(await banco(), "reservas");
 }
 
 export async function tokenReserva(codigo: string) {
