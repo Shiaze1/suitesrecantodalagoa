@@ -7,7 +7,7 @@
     "dev": "next dev",
     "build": "next build",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "guarda": "node scripts/guarda-recursos.mjs",
     "preview": "npm run guarda && opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy:staging": "npm run guarda -- --env staging && opennextjs-cloudflare build && wrangler d1 migrations apply pepe-suites-db-staging --remote --env staging && opennextjs-cloudflare deploy --env staging",
