@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+/* Tokens do tema ativo chegam como variáveis --t-* no <html> (ver src/lib/temas.ts).
+   O Tailwind mapeia as cores para essas variáveis: bg-primaria, text-texto, border-borda… */
+@theme {
+  --font-titulo: var(--fonte-titulo, Georgia, serif);
+  --font-sans: var(--fonte-texto, ui-sans-serif, system-ui, sans-serif);
+
+  --color-fundo: var(--t-fundo);
+  --color-fundo2: var(--t-fundo2);
+  --color-superficie: var(--t-superficie);
+  --color-superficie-forte: var(--t-superficie-forte);
+  --color-texto: var(--t-texto);
+  --color-suave: var(--t-texto-suave);
+  --color-borda: var(--t-borda);
+  --color-primaria: var(--t-primaria);
+  --color-primaria-forte: var(--t-primaria-forte);
+  --color-primaria-contraste: var(--t-primaria-contraste);
+  --color-destaque: var(--t-destaque);
+  --color-destaque-contraste: var(--t-destaque-contraste);
+  --color-rodape: var(--t-rodape);
+  --color-rodape-texto: var(--t-rodape-texto);
+
+  /* Estados do calendário (fixos e acessíveis, sempre com texto/ícone junto). */
+  --color-livre: #2f855a;
+  --color-ocupado: #c53030;
+  --color-aguardando: #b7791f;
+  --color-hospedado: #2b6cb0;
+  --color-operacional: #dd6b20;
+  --color-manutencao: #718096;
+  --color-externo: #6b46c1;
+}
+
+:root {
+  color-scheme: light;
+  --raio: var(--t-raio, 1rem);
+}
+html[data-modo="escuro"] { color-scheme: dark; }
+
+body {
+  background-color: var(--t-fundo);
+  background-image: var(--t-textura);
+  background-size: 22px 22px;
+  color: var(--t-texto);
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, .titulo { font-family: var(--font-titulo); letter-spacing: -0.01em; }
+
+:focus-visible { outline: 3px solid var(--t-destaque); outline-offset: 2px; }
+
+@layer components {
+  .container-site { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+  .cartao { background: var(--t-superficie); border: 1px solid var(--t-borda); border-radius: var(--raio); box-shadow: var(--t-sombra); }
+  .botao {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60;
+    background: var(--t-primaria); color: var(--t-primaria-contraste); border-radius: calc(var(--raio) * 0.75);
+  }
+  .botao:hover:not(:disabled) { background: var(--t-primaria-forte); }
+  .botao-destaque {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold transition;
+    background: var(--t-destaque); color: var(--t-destaque-contraste); border-radius: calc(var(--raio) * 0.75);
+  }
+  .botao-destaque:hover { filter: brightness(1.06); }
+  .botao-contorno {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 border px-5 py-2.5 text-sm font-semibold transition;
+    border-color: currentColor; border-radius: calc(var(--raio) * 0.75);
+  }
+  .botao-contorno:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+  .botao-perigo { @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-800 disabled:opacity-60; }
+  .campo {
+    @apply mt-1 block w-full px-3 py-2.5 text-base outline-none sm:text-sm;
+    background: var(--t-superficie); color: var(--t-texto); border: 1px solid var(--t-borda); border-radius: calc(var(--raio) * 0.6);
+  }
+  .campo:focus { border-color: var(--t-primaria); box-shadow: 0 0 0 3px color-mix(in srgb, var(--t-primaria) 25%, transparent); }
+  .rotulo { @apply block text-sm font-medium; color: var(--t-texto); }
+  .dica { @apply mt-1 block text-xs; color: var(--t-texto-suave); }
+  .link { color: var(--t-primaria-forte); @apply underline-offset-2 hover:underline; }
+  .selo { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+  .linha-decorativa { width: 3.5rem; height: 3px; background: var(--t-decoracao); border-radius: 2px; }
+  .tabela { @apply w-full text-sm; }
+  .tabela th { @apply px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide; color: var(--t-texto-suave); border-bottom: 1px solid var(--t-borda); }
+  .tabela td { @apply px-3 py-2 align-top; border-bottom: 1px solid color-mix(in srgb, var(--t-borda) 60%, transparent); }
+}
+
+/* Entrada suave de seções; respeita preferência de movimento reduzido. */
+@keyframes surgir { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.surgir { animation: surgir 0.7s ease both; }
+@keyframes kenburns { from { transform: scale(1.04); } to { transform: scale(1.12); } }
+.kenburns { animation: kenburns 18s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+@media print {
+  .nao-imprimir { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+}
