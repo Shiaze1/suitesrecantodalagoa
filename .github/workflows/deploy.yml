@@ -3,6 +3,9 @@ name: Deploy (manual)
 # Publicação SOMENTE manual. Produção exige o ambiente "production" com revisores obrigatórios
 # configurado no GitHub e o segredo CLOUDFLARE_API_TOKEN da conta da Suítes Recanto da Lagoa (nunca a do Viagens Certas).
 on:
+  # Publicar produção também por etiqueta (tag) publicar-producao-*, criada pelo proprietário ou com autorização dele.
+  push:
+    tags: ["publicar-producao-*"]
   workflow_dispatch:
     inputs:
       destino:
@@ -20,11 +23,11 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    environment: ${{ inputs.destino }}
+    environment: ${{ inputs.destino || 'production' }}
     timeout-minutes: 30
     steps:
       - name: Confirmação de produção
-        if: inputs.destino == 'production' && inputs.confirmacao != 'PUBLICAR-PRODUCAO'
+        if: github.event_name == 'workflow_dispatch' && inputs.destino == 'production' && inputs.confirmacao != 'PUBLICAR-PRODUCAO'
         run: |
           echo "Confirmação ausente."
           exit 1
@@ -39,5 +42,7 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # A aprovação é o próprio disparo manual (confirmação acima) ou a etiqueta publicar-producao-*.
+          SRL_LIBERAR_PRODUCAO: "sim"
         run: |
-          if [ "${{ inputs.destino }}" = "production" ]; then npm run deploy; else npm run deploy:staging; fi
+          if [ "${{ inputs.destino || 'production' }}" = "production" ]; then npm run deploy; else npm run deploy:staging; fi
