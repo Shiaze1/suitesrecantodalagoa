@@ -38,3 +38,6 @@ npm-debug.log*
 # sistema
 .DS_Store
 Thumbs.db
+
+# Tipos gerados por `npm run cf-typegen` (regenerados no CI)
+cloudflare-env.d.ts
