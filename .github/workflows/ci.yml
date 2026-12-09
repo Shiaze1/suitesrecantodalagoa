@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Guarda de recursos (nunca usar recursos do Viagens Certas)
+        run: npm run guarda
+      - name: Procurar segredos versionados
+        run: |
+          if git ls-files | grep -E '(^|/)\.dev\.vars$|\.env($|\.)|backup\.sql$|\.sqlite3?$' ; then echo "Arquivo sensível versionado"; exit 1; fi
+          if git grep -nE 'APP_USR-[0-9]{6,}|TEST-[0-9]{10,}|re_[A-Za-z0-9]{20,}|sk_live_' -- ':!*.md' ':!.github/*' ; then echo "Possível credencial no código"; exit 1; fi
+      - run: npm run lint
+      - run: npm run typecheck
+      - name: Testes unitários e de integração (D1 local, concorrência, pagamentos simulados)
+        run: npm test
+      - run: npm run build
+      - name: Build do worker (OpenNext)
+        run: npx opennextjs-cloudflare build
+      - name: Navegador para o teste ponta a ponta
+        run: npx playwright install --with-deps chromium
+      - name: Teste ponta a ponta no worker local
+        run: npm run test:e2e

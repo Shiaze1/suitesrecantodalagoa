@@ -1,0 +1,41 @@
+name: Deploy (manual)
+
+# Publicação SOMENTE manual. Produção exige o ambiente "production" com revisores obrigatórios
+# configurado no GitHub e o segredo CLOUDFLARE_API_TOKEN da conta da Pepe Suítes (nunca a do Viagens Certas).
+on:
+  workflow_dispatch:
+    inputs:
+      destino:
+        description: "Ambiente"
+        required: true
+        type: choice
+        options: [staging, production]
+      confirmacao:
+        description: "Para produção, digite PUBLICAR-PRODUCAO"
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.destino }}
+    timeout-minutes: 30
+    steps:
+      - name: Confirmação de produção
+        if: inputs.destino == 'production' && inputs.confirmacao != 'PUBLICAR-PRODUCAO'
+        run: |
+          echo "Confirmação ausente."
+          exit 1
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run lint && npm run typecheck && npm test
+      - name: Publicar
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ "${{ inputs.destino }}" = "production" ]; then npm run deploy; else npm run deploy:staging; fi

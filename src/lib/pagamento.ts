@@ -289,7 +289,7 @@ function mercadoPago(env: Env): Provedor {
 
     async diagnosticar() {
       const itens: { ok: boolean; texto: string }[] = [];
-      if (!/^(APP_USR|TEST)-/.test(token)) itens.push({ ok: false, texto: `O Access Token começa com "${token.slice(0, 8)}…"; deveria começar com APP_USR- (produção) ou TEST- (teste).` });
+      if (!/^(APP_USR|TEST)-/.test(token)) itens.push({ ok: false, texto: "O Access Token não tem o formato esperado: deve começar com APP_USR- (produção) ou TEST- (teste)." });
       try {
         const eu = await api<{ id: number; nickname?: string }>("/users/me");
         itens.push({ ok: true, texto: `Access Token aceito (${teste ? "credenciais de teste" : "conta real"}, conta ${eu.nickname ?? eu.id}).` });
