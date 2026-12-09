@@ -2,7 +2,7 @@ import "server-only";
 import { banco, midiaBucket } from "./db";
 import { agoraISO, executar, todas, uma } from "./motor/bd";
 
-// Central de mídias no R2 (bucket próprio pepe-suites-media).
+// Central de mídias no R2 (bucket próprio suites-recanto-da-lagoa-media).
 // - Pastas públicas: site/, suites/, galeria/, banners/, regiao/, videos/
 // - Pasta privada: documentos-privados/ (comprovantes, fotos de vistoria) — NUNCA servida pela rota pública.
 // - Tipo real conferido pelos primeiros bytes (não confia na extensão nem no navegador).

@@ -4,8 +4,8 @@
 
 ## 1. Pré-requisitos
 
-- Conta Cloudflare **da Pepe Suítes** (não usar a de outro projeto).
-- Conta Mercado Pago da Pepe Suítes (credenciais de teste para homologação).
+- Conta Cloudflare **da Suítes Recanto da Lagoa** (não usar a de outro projeto).
+- Conta Mercado Pago da Suítes Recanto da Lagoa (credenciais de teste para homologação).
 - Conta Resend com domínio verificado (quando houver domínio).
 - CI verde no GitHub.
 
@@ -21,7 +21,7 @@
    - `MERCADOPAGO_CONTA_ID`;
    - `ENDERECO_SITE` (url do worker de homologação).
 3. Rode `npm run deploy:staging`, ou o workflow **Deploy (manual)** com destino `staging`. O script roda a guarda, o build, as migrações remotas e o deploy.
-4. Opcional: `npx wrangler d1 execute pepe-suites-db-staging --remote --env staging --file scripts/demo.sql`.
+4. Opcional: `npx wrangler d1 execute suites-recanto-da-lagoa-db-staging --remote --env staging --file scripts/demo.sql`.
 5. No MP (aplicação de teste), configure o webhook para `ENDERECO_SITE/api/webhooks/mercadopago`, evento Pagamentos.
 6. Percorra o [CHECKLIST-PRODUCAO.md](CHECKLIST-PRODUCAO.md) em homologação.
 
@@ -30,7 +30,7 @@
 1. Recursos de produção criados e `database_id` preenchido.
 2. Segredos de produção:
    - `PAYMENT_MODE=producao`;
-   - token `APP_USR-…` da conta da Pepe Suítes;
+   - token `APP_USR-…` da conta da Suítes Recanto da Lagoa;
    - webhook secret;
    - conta;
    - `ENDERECO_SITE` com o domínio oficial;

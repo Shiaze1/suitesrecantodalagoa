@@ -5,7 +5,7 @@ import { ambiente, lerEnv, type Env } from "./env";
 // - Pix: cobrança direta (/v1/payments) com QR Code e copia-e-cola exibidos no site.
 // - Cartão (com parcelamento) e boleto: Checkout Pro (/checkout/preferences) — os dados do cartão
 //   nunca passam pelo site.
-// - Toda cobrança leva external_reference = referência própria "PEPE-{codigo}-{n}" e chave de
+// - Toda cobrança leva external_reference = referência própria "SRL-{codigo}-{n}" e chave de
 //   idempotência; nada é confirmado sem consultar o pagamento direto na API do provedor.
 // - Em PRODUÇÃO, configuração ausente/inconsistente BLOQUEIA novas cobranças (nunca cai em modo simulado).
 
@@ -52,7 +52,7 @@ function simulado(): Provedor {
     credencialTeste: true,
     async criarPix(p) {
       const id = `${SIMULADO_PREFIXO}${p.referencia}`;
-      return { id, pixCopiaECola: `00020126580014BR.GOV.BCB.PIX0136SIMULADO-${p.referencia}5204000053039865406${(p.valor / 100).toFixed(2)}5802BR5913PEPE SUITES6009SIMULADO62070503***6304TEST`, expiraEm: p.expiraEm.toISOString() };
+      return { id, pixCopiaECola: `00020126580014BR.GOV.BCB.PIX0136SIMULADO-${p.referencia}5204000053039865406${(p.valor / 100).toFixed(2)}5802BR5913RECANTO LAGOA6009SIMULADO62070503***6304TEST`, expiraEm: p.expiraEm.toISOString() };
     },
     async criarCheckout(p) {
       return { id: `${SIMULADO_PREFIXO}${p.referencia}`, url: `/pagamento/simulado?ref=${encodeURIComponent(p.referencia)}` };
@@ -140,7 +140,7 @@ function mercadoPago(env: Env): Provedor {
         headers: {
           Authorization: `Bearer ${token}`,
           "Content-Type": "application/json",
-          "User-Agent": "pepe-suites",
+          "User-Agent": "suites-recanto-da-lagoa",
           ...(init?.method && init.method !== "GET" ? { "X-Idempotency-Key": init.chave ?? crypto.randomUUID() } : {}),
         },
         body: init?.body === undefined ? undefined : JSON.stringify(init.body),
@@ -229,7 +229,7 @@ function mercadoPago(env: Env): Provedor {
           expires: true,
           expiration_date_to: horaMP(p.expiraEm),
           date_of_expiration: horaMP(p.expiraEm),
-          statement_descriptor: "PEPESUITES",
+          statement_descriptor: "RECANTODALAGOA",
         },
       });
       return { id: `pref:${nova.id}`, url: teste && nova.sandbox_init_point ? nova.sandbox_init_point : nova.init_point };

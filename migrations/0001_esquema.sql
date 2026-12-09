@@ -1,4 +1,4 @@
--- Pepe Suítes — esquema inicial de hospedagem.
+-- Suítes Recanto da Lagoa — esquema inicial de hospedagem.
 -- Convenções:
 --   * Valores monetários em CENTAVOS inteiros.
 --   * Datas de hospedagem como data local 'AAAA-MM-DD' (fuso comercial America/Sao_Paulo), sem hora.
@@ -466,7 +466,7 @@ CREATE TABLE reservas_servicos (
 CREATE TABLE pagamentos (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   reserva_id INTEGER NOT NULL REFERENCES reservas(id),
-  referencia TEXT NOT NULL UNIQUE,              -- PEPE-{codigo}-{n}: external_reference no provedor
+  referencia TEXT NOT NULL UNIQUE,              -- SRL-{codigo}-{n}: external_reference no provedor
   provedor TEXT NOT NULL CHECK (provedor IN ('mercadopago','manual','simulado')),
   metodo TEXT NOT NULL CHECK (metodo IN ('pix','cartao','boleto','dinheiro','pix_direto','maquininha','transferencia','outro')),
   finalidade TEXT NOT NULL DEFAULT 'antecipado' CHECK (finalidade IN ('antecipado','saldo','extra')),

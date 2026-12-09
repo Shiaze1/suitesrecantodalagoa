@@ -7,7 +7,7 @@ import { papeis } from "@/lib/permissoes";
 import { CSS_PAINEL } from "@/lib/tema-painel";
 import { sair } from "../actions";
 
-export const metadata: Metadata = { title: { default: "Painel", template: "%s · Painel Pepe Suítes" }, robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: { default: "Painel", template: "%s · Painel Suítes Recanto da Lagoa" }, robots: { index: false, follow: false } };
 
 export default async function LayoutPainel({ children }: LayoutProps<"/admin">) {
   const u = await exigirPermissao("painel");
@@ -18,7 +18,7 @@ export default async function LayoutPainel({ children }: LayoutProps<"/admin">) 
       {amb !== "producao" && <div className="bg-amber-400 px-4 py-1 text-center text-xs font-semibold text-black">Ambiente de {amb === "homologacao" ? "homologação" : "desenvolvimento"} — dados e pagamentos de teste</div>}
       <header className="border-b border-borda bg-superficie">
         <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-3 px-4 py-3">
-          <Link href="/admin" className="font-semibold">Pepe Suítes · Painel</Link>
+          <Link href="/admin" className="font-semibold">Suítes Recanto da Lagoa · Painel</Link>
           <div className="flex items-center gap-3 text-sm">
             <span className="hidden text-suave sm:inline">{u.nome} · {papeis[u.papel].nome}</span>
             <Link href="/" target="_blank" className="link">Ver site</Link>

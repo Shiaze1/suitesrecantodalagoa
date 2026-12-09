@@ -122,8 +122,8 @@ export type ConfigSite = {
 };
 
 export const configSitePadrao: ConfigSite = {
-  nome: "Pepe Suítes — Recanto da Lagoa",
-  nomeCurto: "Pepe Suítes",
+  nome: "Suítes Recanto da Lagoa",
+  nomeCurto: "Suítes Recanto da Lagoa",
   slogan: "Seu refúgio em cada temporada.",
   razaoSocial: "",
   cnpj: "",
@@ -146,7 +146,7 @@ export const configSitePadrao: ConfigSite = {
   facebook: "",
   tiktok: "",
   youtube: "",
-  mensagemWhatsApp: "Olá! Vim pelo site da Pepe Suítes e gostaria de informações sobre hospedagem.",
+  mensagemWhatsApp: "Olá! Vim pelo site da Suítes Recanto da Lagoa e gostaria de informações sobre hospedagem.",
   whatsappFlutuante: true,
   logo: "",
   favicon: "",

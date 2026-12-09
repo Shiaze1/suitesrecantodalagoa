@@ -1,5 +1,5 @@
 -- DADOS DE DEMONSTRAÇÃO — SOMENTE desenvolvimento/homologação. NUNCA aplicar em produção.
--- Uso: npx wrangler d1 execute pepe-suites-db --local --file scripts/demo.sql
+-- Uso: npx wrangler d1 execute suites-recanto-da-lagoa-db --local --file scripts/demo.sql
 --      (homologação: --remote --env staging). Os nomes deixam claro que não são suítes reais;
 -- preços são fictícios apenas para testar o fluxo e não representam valores comerciais.
 INSERT INTO categorias_suites (nome, slug, descricao_curta, criado_em, atualizado_em)

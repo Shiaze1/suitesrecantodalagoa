@@ -6,7 +6,7 @@ Só abra vendas com **todos** os itens obrigatórios marcados. Faça o roteiro p
 
 - [ ] Autorização do proprietário para criar recursos e publicar
 - [ ] Repositório privado
-- [ ] D1, R2 e Worker de produção criados na conta da Pepe Suítes; `database_id` preenchido; `npm run guarda -- --env production --confirmar-producao` OK
+- [ ] D1, R2 e Worker de produção criados na conta da Suítes Recanto da Lagoa; `database_id` preenchido; `npm run guarda -- --env production --confirmar-producao` OK
 - [ ] Domínio registrado pelo proprietário, conectado ao Worker, com HTTPS ativo
 - [ ] `ENDERECO_SITE` = domínio oficial
 - [ ] Ambiente `production` no GitHub com revisores obrigatórios
@@ -14,7 +14,7 @@ Só abra vendas com **todos** os itens obrigatórios marcados. Faça o roteiro p
 
 ## Obrigatórios: pagamentos
 
-- [ ] `PAGAMENTO_PROVEDOR=mercadopago`, `PAYMENT_MODE=producao`, token `APP_USR-` **da conta da Pepe Suítes**
+- [ ] `PAGAMENTO_PROVEDOR=mercadopago`, `PAYMENT_MODE=producao`, token `APP_USR-` **da conta da Suítes Recanto da Lagoa**
 - [ ] `MERCADOPAGO_WEBHOOK_SECRET` e `MERCADOPAGO_CONTA_ID` definidos
 - [ ] Webhook cadastrado no MP para `/api/webhooks/mercadopago` (evento Pagamentos)
 - [ ] Painel → Integrações: tudo ✅

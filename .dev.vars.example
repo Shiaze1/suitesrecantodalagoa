@@ -9,4 +9,4 @@ ENDERECO_SITE=http://localhost:3000
 # MERCADOPAGO_CONTA_ID=123456789   # id da conta recebedora (collector_id) — validado em cada pagamento
 # E-mail transacional (Resend)
 # RESEND_API_KEY=re_...
-# EMAIL_REMETENTE="Pepe Suítes <reservas@SEU-DOMINIO>"
+# EMAIL_REMETENTE="Suítes Recanto da Lagoa <reservas@SEU-DOMINIO>"

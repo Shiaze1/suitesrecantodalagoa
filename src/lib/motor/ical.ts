@@ -27,7 +27,7 @@ export function gerarIcal(nomeCalendario: string, periodos: { uid: string; inici
   const linhas = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Pepe Suites//Reservas//PT-BR",
+    "PRODID:-//Suites Recanto da Lagoa//Reservas//PT-BR",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     `X-WR-CALNAME:${escapar(nomeCalendario)}`,

@@ -40,7 +40,7 @@ test("pagamento integral aprovado confirma; aviso duplicado e fora de ordem não
   const r = await novaPendente(S[0], d(10), d(12));
   assert.equal(r.total, 100000);
   const p = await criarPagamentoPendente(db, { reservaId: r.id, codigo: r.codigo, provedor: "mercadopago", metodo: "pix", finalidade: "antecipado", valor: r.valorAntecipado, parcelas: 1, expiraEm: r.expiraEm!, por: "site" });
-  assert.match(p.referencia, /^PEPE-[A-Z0-9]{10}-1$/);
+  assert.match(p.referencia, /^SRL-[A-Z0-9]{10}-1$/);
   await registrarCobranca(db, p.id, { provedorId: "111", pix: "000201…" });
   // aviso "pending" chega
   await aplicarDetalhe(db, det({ id: "111", referencia: p.referencia, status: "pending", pago: false, valor: p.valor }), { contaEsperada: CONTA, estornar });

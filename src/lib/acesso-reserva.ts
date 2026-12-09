@@ -22,7 +22,7 @@ export async function linkReserva(codigo: string, caminho = "") {
   return `${await enderecoSiteObrigatorio()}/reserva/${codigo}${caminho}?t=${await tokenReserva(codigo)}`;
 }
 
-const nomeCookie = (codigo: string) => `pepe_r_${codigo.toUpperCase()}`;
+const nomeCookie = (codigo: string) => `srl_r_${codigo.toUpperCase()}`;
 
 export async function concederAcesso(codigo: string) {
   (await cookies()).set(nomeCookie(codigo), await tokenReserva(codigo), { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: 60 * 60 * 24 * 30 });

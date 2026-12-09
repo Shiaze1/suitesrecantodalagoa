@@ -76,7 +76,7 @@ export const aparenciaPadrao: Aparencia = {
     secao("instagram", "Acompanhe no Instagram"),
     secao("cta", "Sua próxima temporada começa aqui"),
   ],
-  sobre: { titulo: "Sobre a Pepe Suítes", texto: "", midias: [], proprietarios: "" },
+  sobre: { titulo: "Sobre nós", texto: "", midias: [], proprietarios: "" },
   cta: { titulo: "Sua próxima temporada começa aqui.", texto: "Consulte as datas disponíveis e encontre a acomodação ideal para sua estadia.", botao: "Consultar disponibilidade" },
   rodapeTexto: "",
   instagramPosts: [],

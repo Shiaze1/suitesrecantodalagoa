@@ -24,7 +24,7 @@ export async function criarPagamentoPendente(db: BD, p: { reservaId: number; cod
   const agora = agoraISO();
   for (let i = 0; i < 5; i++) {
     const n = ((await uma<{ n: number }>(db, "SELECT COUNT(*) AS n FROM pagamentos WHERE reserva_id = ?", p.reservaId))?.n ?? 0) + 1 + i;
-    const referencia = `PEPE-${p.codigo}-${n}`;
+    const referencia = `SRL-${p.codigo}-${n}`;
     try {
       await executar(
         db,
@@ -100,7 +100,7 @@ export async function aplicarDetalhe(db: BD, det: DetalheCobranca, opt: { contaE
   const p = det.referencia
     ? await uma<Pagamento>(db, "SELECT * FROM pagamentos WHERE referencia = ?", det.referencia)
     : await uma<Pagamento>(db, "SELECT * FROM pagamentos WHERE provedor_id = ?", det.id);
-  if (!p) return { pagamento: null, efeitos: [], resultado: "referência desconhecida (não pertence ao Pepe Suítes)" };
+  if (!p) return { pagamento: null, efeitos: [], resultado: "referência desconhecida (não pertence à Suítes Recanto da Lagoa)" };
   const efeitos: Efeito[] = [];
   const agora = agoraISO(opt.agora);
   // Validações de segurança: moeda, conta recebedora e valor.
@@ -157,7 +157,7 @@ export async function registrarPagamentoManual(db: BD, d: { reservaId: number; c
     db,
     `INSERT INTO pagamentos (reserva_id, referencia, provedor, metodo, finalidade, status, valor, valor_recebido, pago_em, registrado_por, observacao, criado_em, atualizado_em)
      VALUES (?, ?, 'manual', ?, ?, 'aprovado', ?, ?, ?, ?, ?, ?, ?)`,
-    d.reservaId, `PEPE-${d.codigo}-M${n}-${Date.now().toString(36)}`, d.metodo, d.finalidade ?? "saldo", d.valor, d.valor, agora, d.por, d.observacao, agora, agora,
+    d.reservaId, `SRL-${d.codigo}-M${n}-${Date.now().toString(36)}`, d.metodo, d.finalidade ?? "saldo", d.valor, d.valor, agora, d.por, d.observacao, agora, agora,
   );
   return aposMudancaPagamento(db, d.reservaId, null);
 }

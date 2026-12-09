@@ -1,4 +1,4 @@
-# Matriz de auditoria: base reaproveitada → Pepe Suítes
+# Matriz de auditoria: base reaproveitada → Suítes Recanto da Lagoa
 
 Base auditada: o projeto de venda de passagens (repositório QUIOSQUE, pasta `passagens`), usado **somente para leitura**. Nada foi alterado nele. Não foram copiados: `.git`, `node_modules`, `.next`, `.open-next`, `.wrangler`, bancos locais, `backup.sql`, logs, `.dev.vars` ou qualquer credencial. Nenhum dado de clientes, reservas, passagens, passageiros, finanças, sessões ou senhas foi importado; o banco novo começa vazio, a partir de migrações próprias.
 
@@ -9,7 +9,7 @@ Legenda: **R** reaproveitado com adaptação · **N** novo · **X** descartado (
 | Item da base | Destino | Decisão |
 |---|---|---|
 | Next.js App Router + OpenNext + `worker.ts` | `worker.ts`, `next.config.ts` | R: cron reescrito para automações idempotentes; redirecionamento de `*.workers.dev`; cabeçalhos de segurança e CSP |
-| `wrangler.jsonc` (worker, D1, R2 da base) | `wrangler.jsonc` | R: **nomes e IDs novos** (`pepe-suites*`); a guarda `scripts/guarda-recursos.mjs` bloqueia recursos da base |
+| `wrangler.jsonc` (worker, D1, R2 da base) | `wrangler.jsonc` | R: **nomes e IDs novos** (`suites-recanto-da-lagoa*`); a guarda `scripts/guarda-recursos.mjs` bloqueia recursos da base |
 | 19 migrações da base | `migrations/0001`–`0002` | N: esquema de hospedagem escrito do zero; nenhuma tabela de viagem, poltrona ou embarque |
 | ESLint, TypeScript, Tailwind | idem | R |
 
@@ -37,7 +37,7 @@ Legenda: **R** reaproveitado com adaptação · **N** novo · **X** descartado (
 
 ## Rotas
 
-| Base | Pepe Suítes | Decisão |
+| Base | Suítes Recanto da Lagoa | Decisão |
 |---|---|---|
 | `(site)` busca de viagens, assentos, compra | `(site)` busca de datas, suítes, reserva, pagamento, voucher, minhas reservas | N/R |
 | `embarque` (validação de bilhete) | `admin/recepcao` (check-in/out) | X/N |

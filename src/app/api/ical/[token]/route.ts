@@ -20,7 +20,7 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/ical/[token]">)
     link.suite_id, somarDias(hoje, -30), somarDias(hoje, 730),
   );
   const site = await obterConfigSite();
-  const periodos = agruparNoites(noites.map((n) => n.noite)).map((p) => ({ ...p, uid: `${link.suite_id}-${p.inicio}@pepesuites` }));
+  const periodos = agruparNoites(noites.map((n) => n.noite)).map((p) => ({ ...p, uid: `${link.suite_id}-${p.inicio}@suitesrecantodalagoa` }));
   return new Response(gerarIcal(`${site.nome} — suíte ${link.suite_id}`, periodos, agora), {
     headers: { "content-type": "text/calendar; charset=utf-8", "cache-control": "private, max-age=300", "x-robots-tag": "noindex" },
   });

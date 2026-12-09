@@ -63,7 +63,7 @@ export async function sincronizarIcal(canalId?: string) {
     try {
       const url = urlIcalPermitida(c.ical_url);
       if (!url) throw new Error("URL não permitida (use https em domínio público).");
-      const resp = await fetch(url, { redirect: "error", signal: AbortSignal.timeout(10_000), headers: { "user-agent": "pepe-suites-ical/1.0" } });
+      const resp = await fetch(url, { redirect: "error", signal: AbortSignal.timeout(10_000), headers: { "user-agent": "suites-recanto-da-lagoa-ical/1.0" } });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const tamanho = Number(resp.headers.get("content-length") ?? 0);
       if (tamanho > 1_000_000) throw new Error("Calendário grande demais.");

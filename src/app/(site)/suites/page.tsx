@@ -5,7 +5,7 @@ import { suitesPublicas } from "@/lib/dados-site";
 import { banco } from "@/lib/db";
 import { precoAPartirDe } from "@/lib/motor/cotacao";
 
-export const metadata: Metadata = { title: "Suítes", description: "Conheça as acomodações da Pepe Suítes — Recanto da Lagoa e reserve diretamente." };
+export const metadata: Metadata = { title: "Suítes", description: "Conheça as acomodações da Suítes Recanto da Lagoa e reserve diretamente." };
 
 export default async function Suites() {
   const suites = await suitesPublicas();

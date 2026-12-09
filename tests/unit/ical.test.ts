@@ -10,10 +10,10 @@ test("agrupa noites consecutivas em períodos com fim exclusivo", () => {
 });
 
 test("exporta e relê o próprio calendário sem dados pessoais", () => {
-  const txt = gerarIcal("Suíte 1", [{ uid: "r1@pepe", inicio: "2027-02-01", fim: "2027-02-03" }], "2027-01-01T10:00:00.000Z");
+  const txt = gerarIcal("Suíte 1", [{ uid: "r1@srl", inicio: "2027-02-01", fim: "2027-02-03" }], "2027-01-01T10:00:00.000Z");
   assert.ok(!txt.includes("@gmail"));
   assert.match(txt, /DTSTART;VALUE=DATE:20270201/);
-  assert.deepEqual(lerIcal(txt), [{ uid: "r1@pepe", inicio: "2027-02-01", fim: "2027-02-03", resumo: "Indisponível" }]);
+  assert.deepEqual(lerIcal(txt), [{ uid: "r1@srl", inicio: "2027-02-01", fim: "2027-02-03", resumo: "Indisponível" }]);
 });
 
 test("lê eventos externos com linhas dobradas, sem DTEND e cancelados", () => {

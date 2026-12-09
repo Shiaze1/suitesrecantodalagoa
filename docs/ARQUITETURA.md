@@ -69,4 +69,4 @@ Acesso do hóspede sem conta: link com token HMAC (`?t=`) ou consulta por códig
 
 ## Aparência
 
-Aparência = JSON com `publicada` e `rascunho` em `config.aparencia`, com histórico em `config_historico`. Os tokens do tema viram variáveis CSS `--t-*` injetadas no layout raiz. A prévia usa o cookie `pepe_previa=1` e só vale para a equipe com permissão `site`. O painel usa sempre o tema neutro.
+Aparência = JSON com `publicada` e `rascunho` em `config.aparencia`, com histórico em `config_historico`. Os tokens do tema viram variáveis CSS `--t-*` injetadas no layout raiz. A prévia usa o cookie `srl_previa=1` e só vale para a equipe com permissão `site`. O painel usa sempre o tema neutro.

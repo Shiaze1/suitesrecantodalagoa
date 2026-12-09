@@ -64,7 +64,7 @@ export function aplicarModelo(texto: string, valores: Partial<Record<Variavel, s
 }
 
 // Corpo em texto → HTML seguro (escapa tudo; links e quebras de linha são formatados depois do escape).
-export function corpoParaHtml(texto: string, cor = "#234B43", titulo = "Pepe Suítes") {
+export function corpoParaHtml(texto: string, cor = "#234B43", titulo = "Suítes Recanto da Lagoa") {
   const seguro = escaparHtml(texto)
     .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" style="color:' + cor + '">$1</a>')
     .replace(/\n/g, "<br>");

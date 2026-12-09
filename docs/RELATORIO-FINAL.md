@@ -1,4 +1,4 @@
-# Relatório final: Pepe Suítes — Recanto da Lagoa
+# Relatório final: Suítes Recanto da Lagoa
 
 Data: dezembro de 2026 · Branch: `claude/trusting-euler-ialu0o`
 

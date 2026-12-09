@@ -10,7 +10,7 @@ import { chromium } from "playwright";
 const PORTA = 8799;
 const BASE = `http://localhost:${PORTA}`;
 const SENHA = "SenhaTesteE2E-2026";
-const pasta = mkdtempSync(join(tmpdir(), "pepe-e2e-"));
+const pasta = mkdtempSync(join(tmpdir(), "srl-e2e-"));
 const wr = (args) => execFileSync("npx", ["wrangler", ...args, "--persist-to", pasta], { stdio: "pipe", encoding: "utf8" });
 const falhas = [];
 const ok = (cond, msg) => { if (!cond) falhas.push(msg); console.log(`${cond ? "✓" : "✗"} ${msg}`); };

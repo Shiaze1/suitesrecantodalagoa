@@ -16,6 +16,6 @@
 ## Variáveis de e-mail
 
 - `RESEND_API_KEY`: segredo.
-- `EMAIL_REMETENTE`: por exemplo, `Pepe Suítes <reservas@dominio-oficial>`. O domínio precisa estar verificado (SPF/DKIM).
+- `EMAIL_REMETENTE`: por exemplo, `Suítes Recanto da Lagoa <reservas@dominio-oficial>`. O domínio precisa estar verificado (SPF/DKIM).
 
 Os modelos são editáveis em Painel → Notificações, com variáveis validadas e conteúdo sempre escapado. Cada envio é idempotente (`notificacoes.chave`).

@@ -1,7 +1,7 @@
 name: Deploy (manual)
 
 # Publicação SOMENTE manual. Produção exige o ambiente "production" com revisores obrigatórios
-# configurado no GitHub e o segredo CLOUDFLARE_API_TOKEN da conta da Pepe Suítes (nunca a do Viagens Certas).
+# configurado no GitHub e o segredo CLOUDFLARE_API_TOKEN da conta da Suítes Recanto da Lagoa (nunca a do Viagens Certas).
 on:
   workflow_dispatch:
     inputs:

@@ -1,4 +1,4 @@
-# Pepe Suítes — Recanto da Lagoa
+# Suítes Recanto da Lagoa
 
 > Seu refúgio em cada temporada.
 

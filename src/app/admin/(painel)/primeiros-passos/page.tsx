@@ -24,7 +24,7 @@ export default async function PrimeirosPassos() {
   const pend = await pendenciasConfiguracao();
   return (
     <div className="max-w-4xl space-y-5">
-      <Cabecalho titulo="Primeiros passos" descricao="Roteiro para colocar a Pepe Suítes no ar com dados reais. Nada fictício é exibido aos hóspedes." />
+      <Cabecalho titulo="Primeiros passos" descricao="Roteiro para colocar a Suítes Recanto da Lagoa no ar com dados reais. Nada fictício é exibido aos hóspedes." />
       <Bloco titulo={pend.length ? `Pendências (${pend.length})` : "Sem pendências"}>
         {pend.length ? <ul className="space-y-1 text-sm">{pend.map((p) => <li key={p.texto}>{p.grave ? "🔴" : "🟡"} <Link className="link" href={p.href}>{p.texto}</Link></li>)}</ul> : <p className="text-sm">Configuração essencial concluída.</p>}
       </Bloco>

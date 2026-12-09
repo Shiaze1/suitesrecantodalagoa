@@ -44,9 +44,9 @@ npx wrangler d1 migrations apply DB --local
 ```
 
 ```bash
-npx wrangler d1 migrations apply pepe-suites-db-staging --remote --env staging
+npx wrangler d1 migrations apply suites-recanto-da-lagoa-db-staging --remote --env staging
 ```
 
-Produção: `wrangler d1 migrations apply pepe-suites-db --remote`, executado pelo `npm run deploy` após a guarda de recursos.
+Produção: `wrangler d1 migrations apply suites-recanto-da-lagoa-db --remote`, executado pelo `npm run deploy` após a guarda de recursos.
 
-Antes de migrar produção, faça um backup: `npx wrangler d1 export pepe-suites-db --remote --output backup-AAAA-MM-DD.sql`. O arquivo **não** deve ir para o repositório; o `.gitignore` já o bloqueia. O D1 também oferece restauração por *Time Travel* (até 30 dias).
+Antes de migrar produção, faça um backup: `npx wrangler d1 export suites-recanto-da-lagoa-db --remote --output backup-AAAA-MM-DD.sql`. O arquivo **não** deve ir para o repositório; o `.gitignore` já o bloqueia. O D1 também oferece restauração por *Time Travel* (até 30 dias).

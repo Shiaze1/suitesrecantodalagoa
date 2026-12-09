@@ -34,9 +34,9 @@ Nada abaixo foi inventado ou presumido no sistema. Cada item fica vazio, desativ
 
 | # | Pendência |
 |---|---|
-| 19 | Conta Mercado Pago da Pepe Suítes: Access Token, assinatura do webhook, ID da conta; chave Pix cadastrada |
+| 19 | Conta Mercado Pago da Suítes Recanto da Lagoa: Access Token, assinatura do webhook, ID da conta; chave Pix cadastrada |
 | 20 | Conta Resend e domínio verificado para e-mail |
-| 21 | Conta Cloudflare da Pepe Suítes e token para o deploy pelo GitHub (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`) |
+| 21 | Conta Cloudflare da Suítes Recanto da Lagoa e token para o deploy pelo GitHub (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`) |
 
 ## Domínios
 
@@ -44,18 +44,15 @@ A consulta automática de disponibilidade **não pôde ser feita**: o ambiente d
 
 | Domínio | Situação | Como verificar |
 |---|---|---|
-| pepesuites.com.br | não verificado | registro.br |
-| peperecantodalagoa.com.br | não verificado | registro.br |
 | suitesrecantodalagoa.com.br | não verificado | registro.br |
-| reservapepe.com.br | não verificado | registro.br |
-| pepesuitesrecanto.com.br | não verificado | registro.br |
-| pepesuites.com | não verificado | qualquer registrador .com |
+| recantodalagoasuites.com.br | não verificado | registro.br |
+| suitesrecantodalagoa.com | não verificado | qualquer registrador .com |
 
-Recomendação: priorizar um `.com.br` curto e fácil de ditar por telefone (`pepesuites.com.br`, se disponível) e registrar também a variação mais próxima, para proteger a marca. O registro de `.com.br` exige CPF ou CNPJ do titular, que deve ser o proprietário. Depois do registro, configure o domínio no Cloudflare e defina `ENDERECO_SITE`.
+Recomendação: `suitesrecantodalagoa.com.br`, que coincide com o nome do projeto e do repositório, se estiver disponível. Registrar também uma variação próxima ajuda a proteger a marca. O registro de `.com.br` exige CPF ou CNPJ do titular, que deve ser o proprietário. Até lá, o site funciona no endereço gratuito `*.workers.dev` da Cloudflare. Depois do registro, configure o domínio no Cloudflare e defina `ENDERECO_SITE`.
 
 ## Instagram
 
-O perfil informado (`@pepe_suitesrecantodalagoa`) está configurado como link. Não houve leitura automática do perfil (sem raspagem, conforme pedido). Para exibir publicações no site, envie as imagens em Mídias e cadastre os links em Aparência → Instagram.
+O link do Instagram aponta para o endereço atual do perfil (`instagram.com/pepe_suitesrecantodalagoa`), porque o endereço real precisa ser mantido para funcionar. Se o perfil for renomeado sem "pepe", atualize o link em Dados do site. Não houve leitura automática do perfil (sem raspagem, conforme pedido). Para exibir publicações no site, envie as imagens em Mídias e cadastre os links em Aparência → Instagram.
 
 ## Melhorias sugeridas (não implementadas)
 

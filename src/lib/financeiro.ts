@@ -74,7 +74,7 @@ export async function iniciarPagamentoOnline(codigo: string, metodo: "pix" | "ca
   const expiraCobranca = pendenteDeReserva && r.expiraEm ? new Date(r.expiraEm) : new Date(Date.now() + minutos * 60_000);
   const p = await criarPagamentoPendente(db, { reservaId: r.id, codigo: r.codigo, provedor: prov.simulado ? "simulado" : "mercadopago", metodo, finalidade, valor, parcelas, expiraEm: expiraCobranca.toISOString(), por: "site" });
   const notificacao = /^https:\/\//.test(site) ? `${site}/api/webhooks/mercadopago` : undefined;
-  const descricao = `Hospedagem ${r.codigo} · ${r.noites} noite(s) · Pepe Suítes`;
+  const descricao = `Hospedagem ${r.codigo} · ${r.noites} noite(s) · Suítes Recanto da Lagoa`;
   const pagador = { nome: r.hospede.nome, email: r.hospede.email, documento: r.hospede.documento };
   try {
     const c = metodo === "pix"

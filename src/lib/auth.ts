@@ -11,7 +11,7 @@ import { permissoesDe, pode, type Papel, type Permissao } from "./permissoes";
 // PBKDF2-SHA256, cookie httpOnly assinado com HMAC, versão de sessão por usuário
 // (trocar senha ou "encerrar sessões" invalida todos os cookies), limite de tentativas no D1.
 
-const COOKIE = "pepe_painel";
+const COOKIE = "srl_painel";
 const DURACAO_S = 60 * 60 * 12;
 const ITERACOES = 100_000; // máximo de PBKDF2 aceito pelos Workers
 

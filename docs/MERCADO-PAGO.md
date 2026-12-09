@@ -28,7 +28,7 @@ Configuráveis em Painel → Configurações:
 |---|---|---|
 | `PAGAMENTO_PROVEDOR` | sim | `mercadopago` (sem isso: simulado fora de produção; bloqueado em produção) |
 | `PAYMENT_MODE` | sim em produção | `producao` (exige token `APP_USR-`) ou `teste` |
-| `MERCADOPAGO_ACCESS_TOKEN` | sim | Access Token da **conta da Pepe Suítes** |
+| `MERCADOPAGO_ACCESS_TOKEN` | sim | Access Token da **conta da Suítes Recanto da Lagoa** |
 | `MERCADOPAGO_WEBHOOK_SECRET` | recomendado | Assinatura secreta do webhook; com ela, aviso sem assinatura válida é recusado |
 | `MERCADOPAGO_CONTA_ID` | recomendado | `collector_id` esperado; pagamento para outra conta vira divergência |
 | `ENDERECO_SITE` | sim em produção | Endereço oficial (https). Sem ele, cobranças e links ficam bloqueados |

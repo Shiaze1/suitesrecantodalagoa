@@ -1,24 +1,24 @@
 # Cloudflare
 
-Recursos **exclusivos** da Pepe Suítes. A guarda `npm run guarda` impede deploy que aponte para recursos de outro projeto.
+Recursos **exclusivos** da Suítes Recanto da Lagoa. A guarda `npm run guarda` impede deploy que aponte para recursos de outro projeto.
 
 | Recurso | Produção | Homologação |
 |---|---|---|
-| Worker | `pepe-suites` | `pepe-suites-staging` |
-| D1 | `pepe-suites-db` | `pepe-suites-db-staging` |
-| R2 | `pepe-suites-media` | `pepe-suites-media-staging` |
+| Worker | `suites-recanto-da-lagoa` | `suites-recanto-da-lagoa-staging` |
+| D1 | `suites-recanto-da-lagoa-db` | `suites-recanto-da-lagoa-db-staging` |
+| R2 | `suites-recanto-da-lagoa-media` | `suites-recanto-da-lagoa-media-staging` |
 | Cron | `*/15 * * * *` | `*/15 * * * *` |
 
 ## Criar os recursos (somente com autorização do proprietário)
 
-D1 e R2 têm cota gratuita; o uso acima da cota é cobrado. Com a autorização, execute na conta da Pepe Suítes:
+D1 e R2 têm cota gratuita; o uso acima da cota é cobrado. Com a autorização, execute na conta da Suítes Recanto da Lagoa:
 
 ```bash
-npx wrangler d1 create pepe-suites-db-staging
+npx wrangler d1 create suites-recanto-da-lagoa-db-staging
 ```
 
 ```bash
-npx wrangler r2 bucket create pepe-suites-media-staging
+npx wrangler r2 bucket create suites-recanto-da-lagoa-media-staging
 ```
 
 Copie o `database_id` retornado para `wrangler.jsonc` (bloco `env.staging`). Repita sem `-staging` para produção.

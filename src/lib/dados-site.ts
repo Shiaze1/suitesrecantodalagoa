@@ -24,7 +24,7 @@ export async function aparenciaVisivel(previa: boolean): Promise<{ ap: Aparencia
   return { ap: e.publicada, previa: false };
 }
 
-export const COOKIE_PREVIA = "pepe_previa";
+export const COOKIE_PREVIA = "srl_previa";
 
 // Prévia ligada por cookie (botão "Ver prévia" do editor de aparência); só vale para equipe com permissão.
 export const aparenciaAtual = cache(async () => aparenciaVisivel((await cookies()).get(COOKIE_PREVIA)?.value === "1"));
