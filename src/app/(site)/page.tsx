@@ -2,7 +2,7 @@ import Link from "next/link";
 import { CartaoSuite } from "@/components/site/cartao-suite";
 import { FormBusca } from "@/components/site/form-busca";
 import { Galeria } from "@/components/site/galeria";
-import { Hero } from "@/components/site/hero";
+import { HeroInicio } from "@/components/site/hero-inicio";
 import { Secao } from "@/components/site/secao";
 import { IconeComodidade, IconeEstrela, IconeInstagram, IconeLocal } from "@/components/icones";
 import { enderecoCompleto, linkWhatsApp } from "@/lib/contato";
@@ -19,11 +19,7 @@ export default async function Inicio() {
   const hoje = hojeNoFuso(cfg.fuso);
   const ativas = new Set(ap.secoes.filter((s) => s.ativo).map((s) => s.id));
   const db = await banco();
-  const [heroMidias, mobile, video, poster, precos, comodidades, galeria, pacotes, pontos, depoimentos, fotosSobre, postsMidias, base] = await Promise.all([
-    midiasPorIds(ap.hero.midias),
-    ap.hero.midiaMobile ? midiasPorIds([ap.hero.midiaMobile]) : [],
-    ap.hero.video ? midiasPorIds([ap.hero.video]) : [],
-    ap.hero.poster ? midiasPorIds([ap.hero.poster]) : [],
+  const [precos, comodidades, galeria, pacotes, pontos, depoimentos, fotosSobre, postsMidias, base] = await Promise.all([
     ativas.has("suites") ? Promise.all(suites.map((s) => precoAPartirDe(db, s))) : [],
     ativas.has("comodidades") ? listarComodidades(true) : [],
     ativas.has("galeria") ? itensGaleria() : [],
@@ -187,28 +183,8 @@ export default async function Inicio() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
-      <Hero
-        tipo={ap.hero.tipo}
-        imagens={heroMidias.map((m) => ({ src: urlMidia(m.chave), alt: m.alt }))}
-        imagemMobile={mobile[0] ? urlMidia(mobile[0].chave) : null}
-        video={video[0] ? urlMidia(video[0].chave) : null}
-        poster={poster[0] ? urlMidia(poster[0].chave) : null}
-        transicaoSeg={ap.hero.transicaoSeg}
-        escurecimento={ap.hero.escurecimento}
-        desfoque={ap.hero.desfoque}
-        posicao={ap.hero.posicao}
-        altura={ap.hero.altura}
-      >
-        <div className="max-w-3xl surgir">
-          <p className="text-sm uppercase tracking-[0.3em] opacity-90">{site.nome}</p>
-          <h1 className="mt-4 text-4xl leading-tight sm:text-6xl">{ap.hero.titulo}</h1>
-          <p className="mt-5 max-w-2xl text-lg opacity-90 sm:text-xl">{ap.hero.subtitulo}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#busca" className="botao-destaque">{ap.hero.botaoPrincipal}</a>
-            <Link href="/suites" className="botao-contorno border-white text-white hover:bg-white/10">{ap.hero.botaoSecundario}</Link>
-          </div>
-        </div>
-        <div id="busca" className="mt-12 max-w-5xl scroll-mt-28 text-texto">
+      <HeroInicio />
+        <div id="busca" className="container-site max-w-5xl scroll-mt-28 pt-10 text-texto">
           {cfg.vendasAbertas ? (
             <FormBusca hoje={hoje} />
           ) : (
@@ -218,7 +194,6 @@ export default async function Inicio() {
             </div>
           )}
         </div>
-      </Hero>
       {ap.secoes.filter((s) => s.ativo).map((s) => blocos[s.id] || null)}
     </>
   );

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BotaoWhatsApp } from "@/components/site/botao-whatsapp";
+import { AvisoPreparacao } from "@/components/site/aviso-preparacao";
 import { Cabecalho } from "@/components/site/cabecalho";
 import { Rodape } from "@/components/site/rodape";
 import { linkWhatsApp } from "@/lib/contato";
@@ -20,11 +21,7 @@ export default async function LayoutSite({ children }: LayoutProps<"/">) {
         </div>
       )}
       <Cabecalho nome={site.nome} slogan={site.slogan} logo={site.logo ? urlMidia(site.logo) : null} transparente={temHero} />
-      {!site.publicado && (
-        <div className="fixed inset-x-0 top-16 z-30 bg-black/75 px-4 py-1.5 text-center text-xs text-white sm:top-20 print:hidden">
-          Site em preparação: informações, fotos e condições ainda estão sendo confirmadas pelo estabelecimento.
-        </div>
-      )}
+      {!site.publicado && <AvisoPreparacao />}
       <main id="conteudo" className="flex-1">{children}</main>
       <Rodape site={site} texto={ap.rodapeTexto} politicas={politicas.map((p) => ({ slug: p.slug, titulo: p.titulo }))} />
       {wa && site.whatsappFlutuante && <BotaoWhatsApp link={wa} />}

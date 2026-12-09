@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { IconeFechar, IconeMenu } from "../icones";
+import { CabecalhoInicio } from "./cabecalho-inicio";
 
 const LINKS = [
   { href: "/suites", rotulo: "Suítes" },
@@ -30,6 +31,8 @@ export function Cabecalho({ nome, slogan, logo, transparente }: { nome: string; 
     window.addEventListener("scroll", f, { passive: true });
     return () => window.removeEventListener("scroll", f);
   }, []);
+
+  if (caminho === "/") return <CabecalhoInicio />;
 
   return (
     <header
