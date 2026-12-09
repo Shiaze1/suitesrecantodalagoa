@@ -142,6 +142,8 @@ export async function executarAutomacoes(agoraD = new Date()) {
     const db = await banco();
     const corte = new Date(agoraD.getTime() - 90 * 86_400_000).toISOString();
     await executar(db, "DELETE FROM automacoes_execucoes WHERE iniciado_em < ?", corte);
+    // Contadores de tentativas vencidos (chaves já são impressões HMAC, nunca IPs em claro).
+    await executar(db, "DELETE FROM limites WHERE ate < ?", agoraD.getTime());
     return "ok";
   });
   return out;
