@@ -21,10 +21,10 @@ export async function GET(req: Request) {
   let cab: string[] = [];
   let linhas: unknown[][] = [];
   if (tipo === "reservas") {
-    const r = await todas<Record<string, string | number | null>>(db, `SELECT r.codigo, r.checkin, r.checkout, r.noites, r.status_reserva, r.status_pagamento, r.status_estadia, r.tipo, c.nome AS canal, h.nome, r.adultos, r.criancas, r.total, r.valor_pago, r.cupom_codigo, r.criado_em
+    const r = await todas<Record<string, string | number | null>>(db, `SELECT r.codigo, r.checkin, r.checkout, r.noites, r.status_reserva, r.status_pagamento, r.status_estadia, r.tipo, c.nome AS canal, h.nome, r.adultos, r.criancas, r.total, r.valor_pago, r.cupom_codigo, r.criada_em
       FROM reservas r JOIN hospedes h ON h.id = r.hospede_id JOIN canais_reserva c ON c.id = r.canal_id WHERE r.checkin >= ? AND r.checkin < ? ORDER BY r.checkin`, inicio, fim);
     cab = ["Código", "Entrada", "Saída", "Noites", "Reserva", "Pagamento", "Estadia", "Tipo", "Canal", "Hóspede", "Adultos", "Crianças", "Total (R$)", "Pago (R$)", "Cupom", "Criada em"];
-    linhas = r.map((x) => [x.codigo, x.checkin, x.checkout, x.noites, x.status_reserva, x.status_pagamento, x.status_estadia, x.tipo, x.canal, x.nome, x.adultos, x.criancas, reais(x.total as number), reais(x.valor_pago as number), x.cupom_codigo, x.criado_em]);
+    linhas = r.map((x) => [x.codigo, x.checkin, x.checkout, x.noites, x.status_reserva, x.status_pagamento, x.status_estadia, x.tipo, x.canal, x.nome, x.adultos, x.criancas, reais(x.total as number), reais(x.valor_pago as number), x.cupom_codigo, x.criada_em]);
   } else if (tipo === "pagamentos") {
     const r = await todas<Record<string, string | number | null>>(db, `SELECT p.referencia, r.codigo, p.provedor, p.metodo, p.status, p.valor, p.valor_recebido, p.valor_estornado, p.taxa_provedor, p.parcelas, p.criado_em, p.pago_em, p.registrado_por
       FROM pagamentos p JOIN reservas r ON r.id = p.reserva_id WHERE p.criado_em >= ? AND p.criado_em < ? ORDER BY p.criado_em`, inicioISO(inicio), inicioISO(fim));

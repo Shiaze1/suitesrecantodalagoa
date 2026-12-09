@@ -29,7 +29,7 @@ export default async function Financeiro({ searchParams }: PageProps<"/admin/fin
     todas<Pag>(db, `SELECT p.id, r.codigo, h.nome, p.provedor, p.metodo, p.status, p.valor, p.valor_recebido, p.valor_estornado, p.parcelas, p.criado_em, p.pago_em
       FROM pagamentos p JOIN reservas r ON r.id = p.reserva_id JOIN hospedes h ON h.id = r.hospede_id WHERE p.criado_em >= ? AND p.criado_em < ? ORDER BY p.criado_em DESC LIMIT 300`, de, ate),
     todas<Est>(db, "SELECT e.id, r.codigo, e.valor, e.status, e.motivo, e.erro, e.criado_em FROM estornos e JOIN reservas r ON r.id = e.reserva_id WHERE e.criado_em >= ? OR e.status IN ('solicitado','falhou') ORDER BY e.criado_em DESC LIMIT 100", de),
-    todas<Div>(db, "SELECT r.codigo, h.nome, r.divergencia, r.status_pagamento FROM reservas r JOIN hospedes h ON h.id = r.hospede_id WHERE r.divergencia IS NOT NULL OR r.status_pagamento = 'divergente' ORDER BY r.atualizado_em DESC LIMIT 50"),
+    todas<Div>(db, "SELECT r.codigo, h.nome, r.divergencia, r.status_pagamento FROM reservas r JOIN hospedes h ON h.id = r.hospede_id WHERE r.divergencia IS NOT NULL OR r.status_pagamento = 'divergente' ORDER BY r.atualizada_em DESC LIMIT 50"),
   ]);
   const totalReceber = receber.reduce((t, r) => t + r.total - r.valor_pago, 0);
   return (
