@@ -32,6 +32,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
+      - name: Tipos do Cloudflare (arquivo gerado, não versionado)
+        run: npm run cf-typegen
       - run: npm run lint && npm run typecheck && npm test
       - name: Publicar
         env:

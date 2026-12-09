@@ -23,6 +23,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Tipos do Cloudflare (arquivo gerado, não versionado)
+        run: npm run cf-typegen
       - name: Guarda de recursos (nunca usar recursos do Viagens Certas)
         run: npm run guarda
       - name: Procurar segredos versionados
