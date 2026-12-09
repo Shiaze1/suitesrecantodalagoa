@@ -1,3 +1,4 @@
+import { EventoMeta } from "@/components/site/meta-pixel";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -41,6 +42,7 @@ export default async function PaginaSuite({ params }: PageProps<"/suites/[slug]"
 
   return (
     <div className="pt-24 sm:pt-28">
+      <EventoMeta nome="ViewContent" dados={{ content_ids: [String(s.id)], content_name: s.nome, content_type: "product", currency: "BRL", ...(aPartir ? { value: aPartir / 100 } : {}) }} />
       <div className="container-site py-6">
         <nav aria-label="Trilha" className="text-sm text-suave"><Link href="/suites" className="link">Suítes</Link> / {s.nome}</nav>
         <h1 className="mt-3 text-4xl sm:text-5xl">{s.nome}</h1>

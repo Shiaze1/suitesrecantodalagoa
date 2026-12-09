@@ -3,6 +3,8 @@ import { BotaoWhatsApp } from "@/components/site/botao-whatsapp";
 import { AvisoPreparacao } from "@/components/site/aviso-preparacao";
 import { Cabecalho } from "@/components/site/cabecalho";
 import { FundoLagoa } from "@/components/site/fundo-lagoa";
+import { MetaPixel } from "@/components/site/meta-pixel";
+import { pixelId } from "@/lib/meta";
 import { Rodape } from "@/components/site/rodape";
 import { linkWhatsApp } from "@/lib/contato";
 import { aparenciaAtual, marcaPublica, politicasPublicadas } from "@/lib/dados-site";
@@ -12,6 +14,7 @@ import { urlMidia } from "@/lib/midias";
 export default async function LayoutSite({ children }: LayoutProps<"/">) {
   const [site, { ap, previa }, politicas] = await Promise.all([obterConfigSite(), aparenciaAtual(), politicasPublicadas()]);
   const wa = linkWhatsApp(site);
+  const pixel = await pixelId();
   const marca = ap.marca.ativo || ap.marca.emTodas ? await marcaPublica(ap.marca) : null;
   const temHero = ap.cabecalhoTransparente;
   return (
@@ -23,6 +26,7 @@ export default async function LayoutSite({ children }: LayoutProps<"/">) {
         </div>
       )}
       {ap.fundoAnimado && <FundoLagoa />}
+      {pixel && <MetaPixel id={pixel} />}
       <Cabecalho nome={site.nome} slogan={site.slogan} logo={site.logo ? urlMidia(site.logo) : null} transparente={temHero} marca={marca} marcaNoInicio={ap.marca.ativo} marcaEmTodas={ap.marca.emTodas} />
       {!site.publicado && <AvisoPreparacao ocultarNoInicio={ap.marca.ativo} cabecalhoMarca={ap.marca.emTodas} />}
       <main id="conteudo" className="flex-1">{children}</main>

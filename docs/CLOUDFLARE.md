@@ -40,3 +40,17 @@ Nenhum domínio foi registrado. Depois que o proprietário registrar um, adicion
 ## Observabilidade
 
 `observability.enabled = true` (logs do Worker). Erros de pagamento, notificações e automações são registrados com prefixo (`[notificacoes]`, `[midias]`…). As execuções das automações aparecem em Painel → Integrações.
+
+## Meta Pixel e API de Conversões
+
+- `META_PIXEL_ID` (variável pública, em `wrangler.jsonc`). O campo "Meta Pixel (ID)" do painel → Site tem prioridade.
+- `META_CAPI_TOKEN` (**segredo**): token da API de Conversões. Nunca no código. Cadastre na Cloudflare
+  (Workers → suites-recanto-da-lagoa → Settings → Variables and Secrets → Secret) ou como segredo
+  `META_CAPI_TOKEN` no GitHub (o workflow de publicação copia para o Worker).
+- `META_TEST_EVENT_CODE` (opcional): código de teste do Gerenciador de Eventos, para ver os eventos do servidor na aba "Testar eventos".
+- O Pixel só carrega depois que o visitante aceita os cookies (aviso no rodapé da tela).
+- Eventos: PageView (todas as páginas), Search (busca de datas), ViewContent (página da suíte),
+  AddToCart (tela de dados da reserva), InitiateCheckout (tela de pagamento; também pelo servidor ao criar a reserva),
+  Purchase (reserva confirmada com pagamento; também pelo servidor na confirmação, inclusive Pix por webhook).
+  Navegador e servidor usam o mesmo `event_id` (`ic-CODIGO` e `purchase-CODIGO`), e a Meta desduplica.
+- Valor: total da reserva em BRL. Envios do servidor ficam em `meta_envios`; IP/navegador são apagados após o Purchase.

@@ -1,3 +1,5 @@
+import { EventoMeta } from "@/components/site/meta-pixel";
+import { idDoEvento } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -29,6 +31,7 @@ export default async function Pagamento({ params, searchParams }: PageProps<"/re
 
   return (
     <div className="container-site max-w-3xl pt-28 pb-20 sm:pt-32">
+      <EventoMeta nome="InitiateCheckout" eventId={idDoEvento("InitiateCheckout", r.codigo)} dados={{ content_ids: r.unidades.map((u) => String(u.suiteId)), contents: r.unidades.map((u) => ({ id: String(u.suiteId), quantity: 1 })), content_type: "product", num_items: r.unidades.length, value: r.total / 100, currency: "BRL", order_id: r.codigo }} />
       <p className="text-sm text-suave">Reserva <strong className="font-mono">{r.codigo}</strong></p>
       <h1 className="mt-1 text-3xl sm:text-4xl">Pagamento</h1>
       <p className="mt-2 text-suave">{r.unidades.map((u) => u.nome).join(", ")} · {formatarDataLonga(r.checkin)} → {formatarDataLonga(r.checkout)}</p>

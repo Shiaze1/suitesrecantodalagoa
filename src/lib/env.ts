@@ -18,6 +18,11 @@ export type Env = {
   RESEND_API_KEY?: string;
   EMAIL_REMETENTE?: string;
   RESEND_API_URL?: string;
+  META_PIXEL_ID?: string; // público; o painel (Site) tem prioridade
+  META_CAPI_TOKEN?: string; // SEGREDO da API de Conversões (só servidor)
+  META_TEST_EVENT_CODE?: string; // opcional: código de teste do Gerenciador de Eventos
+  META_GRAPH_VERSAO?: string; // opcional, ex.: v23.0
+  META_GRAPH_URL?: string; // só para testes locais (padrão: https://graph.facebook.com)
 };
 
 export async function lerEnv(): Promise<Env> {

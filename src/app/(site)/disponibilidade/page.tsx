@@ -1,3 +1,4 @@
+import { EventoMeta } from "@/components/site/meta-pixel";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FotoSuite } from "@/components/site/cartao-suite";
@@ -25,6 +26,9 @@ export default async function Disponibilidade({ searchParams }: PageProps<"/disp
 
   return (
     <>
+      {b.valida && (
+        <EventoMeta nome="Search" dados={{ search_string: `${b.checkin} a ${b.checkout}`, checkin_date: b.checkin, checkout_date: b.checkout, num_adults: b.adultos, num_children: b.idades?.length ?? 0, content_type: "product", currency: "BRL" }} />
+      )}
       <CabecalhoPagina titulo="Consultar disponibilidade" descricao={b.valida ? `${formatarDataLonga(b.checkin!)} → ${formatarDataLonga(b.checkout!)} · ${plural(pessoas, "hóspede", "hóspedes")}` : "Escolha as datas e o número de hóspedes."}>
         <div className="mt-6">
           {cfg.vendasAbertas ? <FormBusca hoje={hoje} inicial={{ checkin: b.checkin, checkout: b.checkout, adultos: b.adultos, idades: b.idades }} /> : (

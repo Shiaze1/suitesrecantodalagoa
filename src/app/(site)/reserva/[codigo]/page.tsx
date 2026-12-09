@@ -1,3 +1,5 @@
+import { EventoMeta } from "@/components/site/meta-pixel";
+import { idDoEvento } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SemAcesso } from "@/components/site/sem-acesso";
@@ -23,6 +25,9 @@ export default async function MinhaReserva({ params, searchParams }: PageProps<"
 
   return (
     <div className="container-site max-w-3xl pt-28 pb-20 sm:pt-32">
+      {r.statusReserva === "confirmada" && r.canalId === "site" && r.valorPago > 0 && (
+        <EventoMeta nome="Purchase" eventId={idDoEvento("Purchase", r.codigo)} dados={{ content_ids: r.unidades.map((u) => String(u.suiteId)), contents: r.unidades.map((u) => ({ id: String(u.suiteId), quantity: 1 })), content_type: "product", num_items: r.unidades.length, value: r.total / 100, currency: "BRL", order_id: r.codigo }} />
+      )}
       <p className="text-sm text-suave">Reserva</p>
       <h1 className="font-mono text-3xl tracking-wider sm:text-4xl">{r.codigo}</h1>
       <p className="mt-3 flex flex-wrap gap-2">

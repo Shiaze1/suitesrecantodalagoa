@@ -1,3 +1,4 @@
+import { EventoMeta } from "@/components/site/meta-pixel";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FormReserva } from "@/components/site/form-reserva";
@@ -44,6 +45,7 @@ export default async function NovaReserva({ searchParams }: PageProps<"/reserva/
 
   return (
     <div className="container-site pt-28 pb-20 sm:pt-32">
+      <EventoMeta nome="AddToCart" dados={{ content_ids: c.unidades.map((u) => String(u.suite.id)), contents: c.unidades.map((u) => ({ id: String(u.suite.id), quantity: 1 })), content_name: c.unidades.map((u) => u.suite.nome).join(", "), content_type: "product", num_items: c.unidades.length, value: c.orcamento.total / 100, currency: "BRL", checkin_date: checkin, checkout_date: checkout }} />
       <h1 className="text-3xl sm:text-4xl">Finalizar reserva</h1>
       <p className="mt-2 text-suave">{formatarDataLonga(checkin)} → {formatarDataLonga(checkout)} · {plural(c.noites, "noite", "noites")} · {plural(pessoas, "hóspede", "hóspedes")}</p>
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_400px]">

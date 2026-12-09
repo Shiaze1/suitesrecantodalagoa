@@ -13,6 +13,7 @@ import { sha256 } from "@/lib/motor/bd";
 import { cotar } from "@/lib/motor/cotacao";
 import { buscarReserva, cancelarReserva, criarReserva } from "@/lib/motor/reservas";
 import { notificar } from "@/lib/notificacoes";
+import { emSegundoPlano, enviarEventoServidor, guardarRastreio } from "@/lib/meta";
 import { lerUnidades } from "@/lib/pedido";
 
 export type EstadoForm = { erro?: string; campos?: Record<string, string> };
@@ -71,6 +72,8 @@ export async function criarReservaSite(_: EstadoForm, fd: FormData): Promise<Est
   if (!r.ok) return { erro: r.mensagem, campos };
   await concederAcesso(r.codigo);
   await auditar({ tipo: "cliente", nome }, "reserva.criada_site", r.codigo);
+  // Meta: guarda fbp/fbc (com consentimento) e envia o InitiateCheckout também pelo servidor (mesmo event_id do navegador).
+  if (await guardarRastreio(r.id).catch(() => false)) await emSegundoPlano(enviarEventoServidor("InitiateCheckout", r.id));
   await notificar(semAntecipado ? "confirmacao" : "reserva_criada", r.id).catch((e) => console.error("[site] notificação", e));
   redirect(semAntecipado ? `/reserva/${r.codigo}` : `/reserva/${r.codigo}/pagamento`);
 }
