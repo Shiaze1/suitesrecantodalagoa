@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { IconeFechar, IconeMenu } from "../icones";
-import { CabecalhoInicio } from "./cabecalho-inicio";
+import { CabecalhoInicio, type MarcaPublica } from "./cabecalho-inicio";
 
 const LINKS = [
   { href: "/suites", rotulo: "Suítes" },
@@ -16,7 +16,7 @@ const LINKS = [
 ];
 
 // Cabeçalho fixo; transparente sobre o hero da página inicial (se configurado) e sólido ao rolar.
-export function Cabecalho({ nome, slogan, logo, transparente }: { nome: string; slogan: string; logo: string | null; transparente: boolean }) {
+export function Cabecalho({ nome, slogan, logo, transparente, marca, marcaNoInicio, marcaEmTodas }: { nome: string; slogan: string; logo: string | null; transparente: boolean; marca: MarcaPublica | null; marcaNoInicio: boolean; marcaEmTodas: boolean }) {
   const caminho = usePathname();
   const [rolou, setRolou] = useState(false);
   // Menu móvel aberto vale só para a página em que foi aberto (fecha sozinho ao navegar).
@@ -32,7 +32,7 @@ export function Cabecalho({ nome, slogan, logo, transparente }: { nome: string; 
     return () => window.removeEventListener("scroll", f);
   }, []);
 
-  if (caminho === "/") return <CabecalhoInicio />;
+  if (marca && (marcaEmTodas || (marcaNoInicio && caminho === "/"))) return <CabecalhoInicio m={marca} />;
 
   return (
     <header

@@ -117,9 +117,22 @@ export async function salvarRascunhoAparencia(_: Estado, fd: FormData): Promise<
       return { midia, link, legenda: (legenda ?? "").slice(0, 200) };
     });
     await midiasExistem(posts.map((p) => p.midia), "imagem");
+    const hex = (k: string, padrao: string) => (/^#[0-9a-f]{6}$/i.test(txt(fd, k, 7)) ? txt(fd, k, 7).toLowerCase() : padrao);
+    const link = (v: string) => (v.startsWith("/") && !v.startsWith("//") ? v : /^https:\/\//.test(v) ? urlHttps(v) : recusar(`Link inválido: ${v || "(vazio)"}. Use /pagina ou https://...`));
+    const menu = txt(fd, "marca_menu", 2000).split("\n").map((l) => l.split("|").map((x) => x.trim())).filter((p) => p[0]).slice(0, 10)
+      .map(([rotulo, href]) => ({ rotulo: rotulo.slice(0, 30), href: link(href ?? "") }));
+    const marca = {
+      ativo: marcado(fd, "marca_ativo"), emTodas: marcado(fd, "marca_em_todas"),
+      nome: txt(fd, "marca_nome", 80), subtitulo: txt(fd, "marca_subtitulo", 80), logo: um("marca_logo"),
+      menu, botao: txt(fd, "marca_botao", 30), botaoLink: link(txt(fd, "marca_botao_link", 300) || "/disponibilidade"),
+      faixaAtiva: marcado(fd, "marca_faixa_ativa"), faixaDestaque: txt(fd, "marca_faixa_destaque", 80), faixaTexto: txt(fd, "marca_faixa_texto", 300),
+      titulo: txt(fd, "marca_titulo", 120), texto: txt(fd, "marca_texto", 300), fundo: um("marca_fundo"), logoNoTopo: marcado(fd, "marca_logo_topo"),
+      corCabecalho: hex("marca_cor_cabecalho", "#06241f"), corFaixa: hex("marca_cor_faixa", "#000b0c"), corDestaque: hex("marca_cor_destaque", "#ecb44c"),
+    };
+    await midiasExistem([marca.logo, marca.fundo].filter((x): x is number => !!x), "imagem");
     const fT = txt(fd, "fonte_titulo"), fX = txt(fd, "fonte_texto");
     const rascunho: Aparencia = mesclarAparencia({
-      tema, cores, hero, secoes,
+      tema, cores, hero, secoes, marca,
       fonteTitulo: (["playfair", "cormorant"].includes(fT) ? fT : "tema") as Aparencia["fonteTitulo"],
       fonteTexto: (["inter", "manrope"].includes(fX) ? fX : "tema") as Aparencia["fonteTexto"],
       cabecalhoTransparente: marcado(fd, "cabecalho_transparente"),

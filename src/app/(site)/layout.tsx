@@ -4,13 +4,14 @@ import { AvisoPreparacao } from "@/components/site/aviso-preparacao";
 import { Cabecalho } from "@/components/site/cabecalho";
 import { Rodape } from "@/components/site/rodape";
 import { linkWhatsApp } from "@/lib/contato";
-import { aparenciaAtual, politicasPublicadas } from "@/lib/dados-site";
+import { aparenciaAtual, marcaPublica, politicasPublicadas } from "@/lib/dados-site";
 import { obterConfigSite } from "@/lib/db";
 import { urlMidia } from "@/lib/midias";
 
 export default async function LayoutSite({ children }: LayoutProps<"/">) {
   const [site, { ap, previa }, politicas] = await Promise.all([obterConfigSite(), aparenciaAtual(), politicasPublicadas()]);
   const wa = linkWhatsApp(site);
+  const marca = ap.marca.ativo || ap.marca.emTodas ? await marcaPublica(ap.marca) : null;
   const temHero = ap.cabecalhoTransparente;
   return (
     <>
@@ -20,8 +21,8 @@ export default async function LayoutSite({ children }: LayoutProps<"/">) {
           <Link href="/admin/aparencia/previa?sair=1" className="underline">Sair da prévia</Link>
         </div>
       )}
-      <Cabecalho nome={site.nome} slogan={site.slogan} logo={site.logo ? urlMidia(site.logo) : null} transparente={temHero} />
-      {!site.publicado && <AvisoPreparacao />}
+      <Cabecalho nome={site.nome} slogan={site.slogan} logo={site.logo ? urlMidia(site.logo) : null} transparente={temHero} marca={marca} marcaNoInicio={ap.marca.ativo} marcaEmTodas={ap.marca.emTodas} />
+      {!site.publicado && <AvisoPreparacao ocultarNoInicio={ap.marca.ativo} cabecalhoMarca={ap.marca.emTodas} />}
       <main id="conteudo" className="flex-1">{children}</main>
       <Rodape site={site} texto={ap.rodapeTexto} politicas={politicas.map((p) => ({ slug: p.slug, titulo: p.titulo }))} />
       {wa && site.whatsappFlutuante && <BotaoWhatsApp link={wa} />}

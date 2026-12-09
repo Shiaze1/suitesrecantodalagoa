@@ -4,7 +4,8 @@ import { cache } from "react";
 import { mesclarAparencia, type Aparencia, type EstadoAparencia } from "./aparencia";
 import { usuarioDaSessao } from "./auth";
 import { banco } from "./db";
-import { listarMidias, mapearMidia, type Midia } from "./midias";
+import type { MarcaPublica } from "@/components/site/cabecalho-inicio";
+import { listarMidias, mapearMidia, urlMidia, type Midia } from "./midias";
 import { lerConfigBruta, todas } from "./motor/bd";
 import { listarSuites, type Suite } from "./motor/catalogo";
 
@@ -115,4 +116,11 @@ export type Pacote = { id: number; nome: string; tipo: string; inicio: string; f
 export async function pacotesPublicos(hoje: string): Promise<Pacote[]> {
   const rows = await todas(await banco(), "SELECT * FROM temporadas WHERE ativo = 1 AND publica = 1 AND fim > ? ORDER BY inicio LIMIT 12", hoje);
   return rows.map((r) => ({ id: Number(r.id), nome: String(r.nome), tipo: String(r.tipo), inicio: String(r.inicio), fim: String(r.fim), descricao: String(r.descricao), noitesMin: r.noites_min == null ? null : Number(r.noites_min) }));
+}
+
+// Dados públicos do cabeçalho/topo da marca: URL do logo (vazio = sem logo) e da foto (vazio = foto padrão).
+export async function marcaPublica(m: Aparencia["marca"]): Promise<MarcaPublica> {
+  const [logo, fundo] = await Promise.all([m.logo ? midiasPorIds([m.logo]) : [], m.fundo ? midiasPorIds([m.fundo]) : []]);
+  const { logo: _l, fundo: _f, ...resto } = m;
+  return { ...resto, logoUrl: logo[0] ? urlMidia(logo[0].chave) : "", fundoUrl: fundo[0] ? urlMidia(fundo[0].chave) : "/marca/hero.webp" };
 }

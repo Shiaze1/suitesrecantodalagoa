@@ -14,6 +14,7 @@ export default async function AparenciaPagina() {
   await exigirPermissao("site");
   const e = await lerEstadoAparencia();
   const r = e.rascunho;
+  const m = r.marca;
   const alterado = JSON.stringify(e.rascunho) !== JSON.stringify(e.publicada);
   const historico = await todas<{ id: number; em: string; usuario_nome: string | null }>(await banco(), "SELECT id, em, usuario_nome FROM config_historico WHERE chave = 'aparencia' ORDER BY id DESC LIMIT 20");
   const { tokens, avisos } = tokensComPersonalizacao(temaPorId(r.tema), r.cores);
@@ -35,6 +36,29 @@ export default async function AparenciaPagina() {
       </Bloco>
 
       <FormAdmin acao={salvarRascunhoAparencia} className="space-y-5" botao="Salvar rascunho">
+        <Bloco titulo="Cabeçalho, faixa e topo da página inicial">
+          <div className="grid gap-3 sm:grid-cols-4">
+            <div className="sm:col-span-2"><Interruptor nome="marca_ativo" rotulo="Usar este layout na página inicial" marcado={m.ativo} dica="Desmarcado, a página inicial volta ao topo clássico (bloco “Topo (hero)” abaixo)." /></div>
+            <div className="sm:col-span-2"><Interruptor nome="marca_em_todas" rotulo="Usar este cabeçalho em todas as páginas" marcado={m.emTodas} /></div>
+            <Campo rotulo="Nome no cabeçalho" className="sm:col-span-2"><input name="marca_nome" defaultValue={m.nome} className="campo" /></Campo>
+            <Campo rotulo="Linha abaixo do nome" className="sm:col-span-2"><input name="marca_subtitulo" defaultValue={m.subtitulo} className="campo" /></Campo>
+            <Campo rotulo="Logo (ID da mídia)" dica="Vazio = sem logo. Envie o PNG sem fundo em Mídias e informe o número aqui."><input name="marca_logo" defaultValue={m.logo ?? ""} className="campo" /></Campo>
+            <Campo rotulo="Texto do botão"><input name="marca_botao" defaultValue={m.botao} className="campo" /></Campo>
+            <Campo rotulo="Link do botão" className="sm:col-span-2"><input name="marca_botao_link" defaultValue={m.botaoLink} className="campo" /></Campo>
+            <Campo rotulo="Menu" className="sm:col-span-4" dica="Uma linha por item: Nome | /link (ou https://...). Até 10 itens."><textarea name="marca_menu" rows={6} defaultValue={m.menu.map((l) => `${l.rotulo} | ${l.href}`).join("\n")} className="campo font-mono text-sm" /></Campo>
+            <div className="sm:col-span-4"><Interruptor nome="marca_faixa_ativa" rotulo="Mostrar a faixa de aviso abaixo do cabeçalho" marcado={m.faixaAtiva} /></div>
+            <Campo rotulo="Faixa: texto em destaque"><input name="marca_faixa_destaque" defaultValue={m.faixaDestaque} className="campo" /></Campo>
+            <Campo rotulo="Faixa: texto" className="sm:col-span-3"><input name="marca_faixa_texto" defaultValue={m.faixaTexto} className="campo" /></Campo>
+            <Campo rotulo="Título do topo" className="sm:col-span-2"><input name="marca_titulo" defaultValue={m.titulo} className="campo" /></Campo>
+            <Campo rotulo="Texto do topo" className="sm:col-span-2"><input name="marca_texto" defaultValue={m.texto} className="campo" /></Campo>
+            <Campo rotulo="Foto de fundo (ID da mídia)" dica="Vazio = foto atual. Use uma foto larga (ideal 1770×446 ou maior)."><input name="marca_fundo" defaultValue={m.fundo ?? ""} className="campo" /></Campo>
+            <div className="flex items-end sm:col-span-3"><Interruptor nome="marca_logo_topo" rotulo="Mostrar o logo grande no topo (precisa de um logo cadastrado)" marcado={m.logoNoTopo} /></div>
+            <Campo rotulo="Cor do cabeçalho"><input type="color" name="marca_cor_cabecalho" defaultValue={m.corCabecalho} className="h-10 w-full" /></Campo>
+            <Campo rotulo="Cor da faixa"><input type="color" name="marca_cor_faixa" defaultValue={m.corFaixa} className="h-10 w-full" /></Campo>
+            <Campo rotulo="Cor de destaque (botão e detalhes)"><input type="color" name="marca_cor_destaque" defaultValue={m.corDestaque} className="h-10 w-full" /></Campo>
+          </div>
+        </Bloco>
+
         <Bloco titulo="Tema">
           <div className="grid gap-3 sm:grid-cols-5">{TEMAS.map((t) => (
             <label key={t.id} className="cursor-pointer rounded-lg border border-borda p-3 text-sm has-[:checked]:ring-2 has-[:checked]:ring-primaria">

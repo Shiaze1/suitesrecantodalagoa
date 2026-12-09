@@ -35,7 +35,59 @@ export type Hero = {
   botaoSecundario: string;
 };
 
+// Cabeçalho, faixa de aviso e topo da página inicial no modelo da marca (tudo editável no painel).
+export type LinkMenu = { rotulo: string; href: string };
+export type Marca = {
+  ativo: boolean; // usa este layout na página inicial
+  emTodas: boolean; // usa este cabeçalho também nas demais páginas
+  nome: string;
+  subtitulo: string;
+  logo: number | null; // id da mídia; vazio = sem logo
+  menu: LinkMenu[];
+  botao: string;
+  botaoLink: string;
+  faixaAtiva: boolean;
+  faixaDestaque: string;
+  faixaTexto: string;
+  titulo: string;
+  texto: string;
+  fundo: number | null; // id da mídia; vazio = foto padrão
+  logoNoTopo: boolean;
+  corCabecalho: string;
+  corFaixa: string;
+  corDestaque: string;
+};
+
+export const marcaPadrao: Marca = {
+  ativo: true,
+  emTodas: false,
+  nome: "Pepê Recanto da Lagoa",
+  subtitulo: "Suítes - Arraial do Cabo",
+  logo: null,
+  menu: [
+    { rotulo: "Início", href: "/" },
+    { rotulo: "Suítes", href: "/suites" },
+    { rotulo: "Galeria", href: "/galeria" },
+    { rotulo: "Localização", href: "/localizacao" },
+    { rotulo: "Contato", href: "/contato" },
+    { rotulo: "Minhas reservas", href: "/minhas-reservas" },
+  ],
+  botao: "Reservar",
+  botaoLink: "/disponibilidade",
+  faixaAtiva: true,
+  faixaDestaque: "Reserve sua suíte!",
+  faixaTexto: "Aproveite nossos melhores períodos em Arraial do Cabo e viva dias inesquecíveis no Pepê Recanto da Lagoa.",
+  titulo: "Nossas suítes",
+  texto: "Conforto, descanso e a tranquilidade da Lagoa da Figueira, pertinho de Arraial do Cabo.",
+  fundo: null,
+  logoNoTopo: false,
+  corCabecalho: "#06241f",
+  corFaixa: "#000b0c",
+  corDestaque: "#ecb44c",
+};
+
 export type Aparencia = {
+  marca: Marca;
   tema: IdTema;
   cores: CoresPersonalizadas;
   fonteTitulo: "playfair" | "cormorant" | "tema";
@@ -52,6 +104,7 @@ export type Aparencia = {
 const secao = (id: IdSecao, titulo: string, descricao = "", ativo = true): ConfigSecao => ({ id, ativo, titulo, descricao, espaco: "normal" });
 
 export const aparenciaPadrao: Aparencia = {
+  marca: marcaPadrao,
   tema: "natural",
   cores: {},
   fonteTitulo: "tema",
@@ -88,7 +141,7 @@ export function mesclarAparencia(a: Partial<Aparencia> | undefined): Aparencia {
   const secoes = Array.isArray(a.secoes) ? a.secoes.filter((s) => s.id in SECOES) : base.secoes;
   // Seções novas (versões futuras) entram no fim, desativadas.
   for (const s of base.secoes) if (!secoes.some((x) => x.id === s.id)) secoes.push({ ...s, ativo: false });
-  return { ...base, ...a, cores: { ...(a.cores ?? {}) }, hero: { ...base.hero, ...(a.hero ?? {}) }, sobre: { ...base.sobre, ...(a.sobre ?? {}) }, cta: { ...base.cta, ...(a.cta ?? {}) }, secoes, instagramPosts: a.instagramPosts ?? [] };
+  return { ...base, ...a, cores: { ...(a.cores ?? {}) }, hero: { ...base.hero, ...(a.hero ?? {}) }, marca: { ...base.marca, ...(a.marca ?? {}), menu: Array.isArray(a.marca?.menu) ? a.marca.menu : base.marca.menu }, sobre: { ...base.sobre, ...(a.sobre ?? {}) }, cta: { ...base.cta, ...(a.cta ?? {}) }, secoes, instagramPosts: a.instagramPosts ?? [] };
 }
 
 export type EstadoAparencia = { publicada: Aparencia; rascunho: Aparencia; publicadaEm: string | null };
