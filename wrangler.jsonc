@@ -10,13 +10,13 @@
   "preview_urls": false,
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "placement": { "mode": "smart" },
-  "vars": { "AMBIENTE": "producao", "FUSO_COMERCIAL": "America/Sao_Paulo" },
+  // ENDERECO_SITE: endereço gratuito da Cloudflare até haver domínio próprio (trocar aqui depois do registro).
+  "vars": { "AMBIENTE": "producao", "FUSO_COMERCIAL": "America/Sao_Paulo", "ENDERECO_SITE": "https://suites-recanto-da-lagoa.vinicius-colin26.workers.dev" },
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "suites-recanto-da-lagoa-db",
-      // Preencher após `npx wrangler d1 create suites-recanto-da-lagoa-db` (ver CLOUDFLARE.md).
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "49db2694-c544-4410-9b63-59becef1007e",
       "migrations_dir": "migrations"
     }
   ],

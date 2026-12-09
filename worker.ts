@@ -9,7 +9,9 @@ export default {
   async fetch(req, env, ctx) {
     const principal = (env as { ENDERECO_SITE?: string }).ENDERECO_SITE?.trim().replace(/\/+$/, "");
     const url = new URL(req.url);
-    if (principal && url.hostname.endsWith(".workers.dev") && !url.pathname.startsWith("/api/")) {
+    // Sem domínio próprio, ENDERECO_SITE é o próprio *.workers.dev: não redireciona (evita laço).
+    const hostPrincipal = principal ? new URL(principal).hostname : "";
+    if (principal && url.hostname.endsWith(".workers.dev") && url.hostname !== hostPrincipal && !url.pathname.startsWith("/api/")) {
       return Response.redirect(principal + url.pathname + url.search, 301);
     }
     return site.fetch(req, env, ctx);
