@@ -45,7 +45,7 @@ export function Cabecalho({ nome, slogan, logo, transparente }: { nome: string; 
             // eslint-disable-next-line @next/next/no-img-element
             <img src={logo} alt="" className="h-10 w-auto sm:h-12" />
           ) : (
-            <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full border border-current/40 font-titulo text-lg">P</span>
+            <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full border border-current/40 font-titulo text-base tracking-tight">SR</span>
           )}
           <span className="min-w-0 leading-tight">
             <span className="block truncate font-titulo text-lg sm:text-xl">{nome.split(" — ")[0]}</span>

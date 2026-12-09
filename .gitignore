@@ -41,3 +41,4 @@ Thumbs.db
 
 # Tipos gerados por `npm run cf-typegen` (regenerados no CI)
 cloudflare-env.d.ts
+previa/
