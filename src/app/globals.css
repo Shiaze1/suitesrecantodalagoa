@@ -3,6 +3,11 @@
 /* Tokens do tema ativo chegam como variáveis --t-* no <html> (ver src/lib/temas.ts).
    O Tailwind mapeia as cores para essas variáveis: bg-primaria, text-texto, border-borda… */
 @theme {
+  --animate-deriva: deriva 38s ease-in-out infinite alternate;
+  --animate-onda: onda 18s linear infinite;
+  --animate-cintilar: cintilar 4.5s ease-in-out infinite;
+  --animate-pulsar: pulsar 9s ease-in-out infinite;
+  --animate-barco: barco 140s linear infinite;
   --font-titulo: var(--fonte-titulo, Georgia, serif);
   --font-sans: var(--fonte-texto, ui-sans-serif, system-ui, sans-serif);
 
@@ -85,6 +90,35 @@ h1, h2, h3, .titulo { font-family: var(--font-titulo); letter-spacing: -0.01em; 
 }
 
 /* Entrada suave de seções; respeita preferência de movimento reduzido. */
+/* Fundo animado da lagoa: cores derivadas do tema ativo (claro ou escuro). */
+.fundo-lagoa {
+  --fl-base: linear-gradient(170deg, var(--t-fundo) 0%, color-mix(in oklab, var(--t-fundo) 55%, var(--t-fundo2)) 45%, var(--t-fundo2) 100%);
+  --fl-malha-1: color-mix(in oklab, var(--t-primaria) 24%, transparent);
+  --fl-malha-2: color-mix(in oklab, var(--t-destaque) 22%, transparent);
+  --fl-malha-3: color-mix(in oklab, var(--t-superficie) 70%, transparent);
+  --fl-linha: color-mix(in oklab, var(--t-texto) 8%, transparent);
+  --fl-pontos: color-mix(in oklab, var(--t-texto) 12%, transparent);
+  --fl-agua: color-mix(in oklab, var(--t-primaria) 13%, transparent);
+  --fl-onda: color-mix(in oklab, var(--t-primaria) 45%, var(--t-superficie));
+  --fl-brilho: var(--t-destaque);
+  --fl-barco: color-mix(in oklab, var(--t-texto) 30%, transparent);
+  --fl-grao: 0.05;
+  --fl-borda: color-mix(in oklab, var(--t-superficie) 60%, transparent);
+}
+html[data-modo="escuro"] .fundo-lagoa {
+  --fl-malha-3: color-mix(in oklab, var(--t-primaria) 8%, transparent);
+  --fl-agua: color-mix(in oklab, var(--t-primaria) 9%, transparent);
+  --fl-onda: color-mix(in oklab, var(--t-primaria) 40%, transparent);
+  --fl-grao: 0.06;
+  --fl-borda: color-mix(in oklab, var(--t-primaria) 7%, transparent);
+}
+@keyframes deriva { from { transform: translate3d(-2%, -1%, 0) scale(1); } to { transform: translate3d(2%, 1.5%, 0) scale(1.06); } }
+@keyframes onda { to { transform: translateX(var(--p, -120px)); } }
+@keyframes cintilar { 0%, 100% { opacity: 0.15; transform: scaleX(0.7); } 50% { opacity: 0.85; transform: scaleX(1); } }
+@keyframes pulsar { 0%, 100% { opacity: 0.85; } 50% { opacity: 1; } }
+@keyframes barco { from { transform: translateX(-80px); } to { transform: translateX(1520px); } }
+@keyframes entrar { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.entrar { animation: entrar 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 60ms); }
 @keyframes surgir { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 .surgir { animation: surgir 0.7s ease both; }
 @keyframes kenburns { from { transform: scale(1.04); } to { transform: scale(1.12); } }

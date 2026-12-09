@@ -4,6 +4,7 @@ import { FormBusca } from "@/components/site/form-busca";
 import { Galeria } from "@/components/site/galeria";
 import { Hero } from "@/components/site/hero";
 import { HeroInicio } from "@/components/site/hero-inicio";
+import { SelosConfianca } from "@/components/site/selos-confianca";
 import { Secao } from "@/components/site/secao";
 import { IconeComodidade, IconeEstrela, IconeInstagram, IconeLocal } from "@/components/icones";
 import { enderecoCompleto, linkWhatsApp } from "@/lib/contato";
@@ -27,7 +28,7 @@ export default async function Inicio() {
     classico && ap.hero.midiaMobile ? midiasPorIds([ap.hero.midiaMobile]) : [],
     classico && ap.hero.video ? midiasPorIds([ap.hero.video]) : [],
     classico && ap.hero.poster ? midiasPorIds([ap.hero.poster]) : [],
-    ativas.has("suites") ? Promise.all(suites.map((s) => precoAPartirDe(db, s))) : [],
+    ativas.has("suites") || ap.marca.ativo ? Promise.all(suites.map((s) => precoAPartirDe(db, s))) : [],
     ativas.has("comodidades") ? listarComodidades(true) : [],
     ativas.has("galeria") ? itensGaleria() : [],
     ativas.has("pacotes") ? pacotesPublicos(hoje) : [],
@@ -190,7 +191,7 @@ export default async function Inicio() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
-      {marca ? <HeroInicio m={marca} /> : (
+      {marca ? <HeroInicio m={marca} suites={suites} precos={precos} /> : (
         <Hero
           tipo={ap.hero.tipo}
           imagens={heroMidias.map((m) => ({ src: urlMidia(m.chave), alt: m.alt }))}
@@ -214,7 +215,7 @@ export default async function Inicio() {
           </div>
         </Hero>
       )}
-        <div id="busca" className="container-site max-w-5xl scroll-mt-28 pt-10 text-texto">
+        <div id="busca" className={`container-site scroll-mt-28 text-texto ${marca ? "relative z-20 -mt-20" : "max-w-5xl pt-10"}`}>
           {cfg.vendasAbertas ? (
             <FormBusca hoje={hoje} />
           ) : (
@@ -224,6 +225,7 @@ export default async function Inicio() {
             </div>
           )}
         </div>
+      {marca && <SelosConfianca whatsapp={site.whatsapp} linkWhatsApp={wa} />}
       {ap.secoes.filter((s) => s.ativo).map((s) => blocos[s.id] || null)}
     </>
   );

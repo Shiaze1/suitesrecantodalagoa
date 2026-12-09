@@ -49,10 +49,12 @@ export default async function AparenciaPagina() {
             <div className="sm:col-span-4"><Interruptor nome="marca_faixa_ativa" rotulo="Mostrar a faixa de aviso abaixo do cabeçalho" marcado={m.faixaAtiva} /></div>
             <Campo rotulo="Faixa: texto em destaque"><input name="marca_faixa_destaque" defaultValue={m.faixaDestaque} className="campo" /></Campo>
             <Campo rotulo="Faixa: texto" className="sm:col-span-3"><input name="marca_faixa_texto" defaultValue={m.faixaTexto} className="campo" /></Campo>
-            <Campo rotulo="Título do topo" className="sm:col-span-2"><input name="marca_titulo" defaultValue={m.titulo} className="campo" /></Campo>
-            <Campo rotulo="Texto do topo" className="sm:col-span-2"><input name="marca_texto" defaultValue={m.texto} className="campo" /></Campo>
-            <Campo rotulo="Foto de fundo (ID da mídia)" dica="Vazio = foto atual. Use uma foto larga (ideal 1770×446 ou maior)."><input name="marca_fundo" defaultValue={m.fundo ?? ""} className="campo" /></Campo>
-            <div className="flex items-end sm:col-span-3"><Interruptor nome="marca_logo_topo" rotulo="Mostrar o logo grande no topo (precisa de um logo cadastrado)" marcado={m.logoNoTopo} /></div>
+            <Campo rotulo="Etiqueta acima do título"><input name="marca_selo" defaultValue={m.selo} className="campo" /></Campo>
+            <Campo rotulo="Título do topo" className="sm:col-span-3"><input name="marca_titulo" defaultValue={m.titulo} className="campo" /></Campo>
+            <Campo rotulo="Texto do topo" className="sm:col-span-4"><input name="marca_texto" defaultValue={m.texto} className="campo" /></Campo>
+            <Campo rotulo="Destaques (com ✓)" className="sm:col-span-2" dica="Um por linha, até 5. Escreva só o que for verdade."><textarea name="marca_destaques" rows={4} defaultValue={m.destaques.join("\n")} className="campo" /></Campo>
+            <Campo rotulo="Fotos de fundo (IDs das mídias)" className="sm:col-span-2" dica="Separadas por vírgula. Mais de uma = troca automática a cada 7 s. Vazio = foto atual."><input name="marca_fotos" defaultValue={m.fotos.join(",")} className="campo" /></Campo>
+            <div className="sm:col-span-4"><Interruptor nome="marca_mostrar_suites" rotulo="Mostrar o quadro “Nossas suítes” ao lado do título" marcado={m.mostrarSuites} /></div>
             <Campo rotulo="Cor do cabeçalho"><input type="color" name="marca_cor_cabecalho" defaultValue={m.corCabecalho} className="h-10 w-full" /></Campo>
             <Campo rotulo="Cor da faixa"><input type="color" name="marca_cor_faixa" defaultValue={m.corFaixa} className="h-10 w-full" /></Campo>
             <Campo rotulo="Cor de destaque (botão e detalhes)"><input type="color" name="marca_cor_destaque" defaultValue={m.corDestaque} className="h-10 w-full" /></Campo>
@@ -73,6 +75,7 @@ export default async function AparenciaPagina() {
             ))}
             <Campo rotulo="Fonte dos títulos"><select name="fonte_titulo" defaultValue={r.fonteTitulo} className="campo"><option value="tema">Do tema</option><option value="playfair">Playfair Display</option><option value="cormorant">Cormorant</option></select></Campo>
             <Campo rotulo="Fonte do texto"><select name="fonte_texto" defaultValue={r.fonteTexto} className="campo"><option value="tema">Do tema</option><option value="inter">Inter</option><option value="manrope">Manrope</option></select></Campo>
+            <div className="flex items-end"><Interruptor nome="fundo_animado" rotulo="Fundo animado da lagoa (nas cores do tema)" marcado={r.fundoAnimado} /></div>
             <div className="flex items-end"><Interruptor nome="cabecalho_transparente" rotulo="Cabeçalho transparente sobre o topo" marcado={r.cabecalhoTransparente} /></div>
           </div>
         </Bloco>

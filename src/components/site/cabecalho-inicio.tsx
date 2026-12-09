@@ -8,7 +8,7 @@ import { IconeCalendario, IconeCama, IconeFechar, IconeMenu } from "../icones";
 
 // Cabeçalho no modelo da marca. Tudo vem da Aparência (painel). Na página inicial fica no fluxo
 // (com a faixa de aviso); nas demais páginas, quando ativado, fica fixo no topo e sem a faixa.
-export type MarcaPublica = Omit<Marca, "logo" | "fundo"> & { logoUrl: string; fundoUrl: string };
+export type MarcaPublica = Omit<Marca, "logo" | "fotos"> & { logoUrl: string; fotosUrl: string[] };
 
 const externo = (href: string) => /^https:\/\//.test(href);
 

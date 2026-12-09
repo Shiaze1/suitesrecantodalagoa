@@ -118,9 +118,9 @@ export async function pacotesPublicos(hoje: string): Promise<Pacote[]> {
   return rows.map((r) => ({ id: Number(r.id), nome: String(r.nome), tipo: String(r.tipo), inicio: String(r.inicio), fim: String(r.fim), descricao: String(r.descricao), noitesMin: r.noites_min == null ? null : Number(r.noites_min) }));
 }
 
-// Dados públicos do cabeçalho/topo da marca: URL do logo (vazio = sem logo) e da foto (vazio = foto padrão).
+// Dados públicos do cabeçalho/topo da marca: URL do logo (vazio = sem logo) e das fotos (vazio = foto padrão).
 export async function marcaPublica(m: Aparencia["marca"]): Promise<MarcaPublica> {
-  const [logo, fundo] = await Promise.all([m.logo ? midiasPorIds([m.logo]) : [], m.fundo ? midiasPorIds([m.fundo]) : []]);
-  const { logo: _l, fundo: _f, ...resto } = m;
-  return { ...resto, logoUrl: logo[0] ? urlMidia(logo[0].chave) : "", fundoUrl: fundo[0] ? urlMidia(fundo[0].chave) : "/marca/hero.webp" };
+  const [logo, fotos] = await Promise.all([m.logo ? midiasPorIds([m.logo]) : [], m.fotos.length ? midiasPorIds(m.fotos) : []]);
+  const { logo: _l, fotos: _f, ...resto } = m;
+  return { ...resto, logoUrl: logo[0] ? urlMidia(logo[0].chave) : "", fotosUrl: fotos.length ? fotos.map((f) => urlMidia(f.chave)) : ["/marca/hero.webp"] };
 }

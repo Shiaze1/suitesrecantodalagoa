@@ -49,10 +49,12 @@ export type Marca = {
   faixaAtiva: boolean;
   faixaDestaque: string;
   faixaTexto: string;
+  selo: string; // etiqueta acima do título
   titulo: string;
   texto: string;
-  fundo: number | null; // id da mídia; vazio = foto padrão
-  logoNoTopo: boolean;
+  destaques: string[]; // selos com ✓ abaixo do texto
+  fotos: number[]; // ids das fotos de fundo (mais de uma = troca automática); vazio = foto padrão
+  mostrarSuites: boolean; // quadro "Nossas suítes" ao lado do título
   corCabecalho: string;
   corFaixa: string;
   corDestaque: string;
@@ -77,10 +79,12 @@ export const marcaPadrao: Marca = {
   faixaAtiva: true,
   faixaDestaque: "Reserve sua suíte!",
   faixaTexto: "Aproveite nossos melhores períodos em Arraial do Cabo e viva dias inesquecíveis no Pepê Recanto da Lagoa.",
+  selo: "Sua estadia começa aqui",
   titulo: "Nossas suítes",
   texto: "Conforto, descanso e a tranquilidade da Lagoa da Figueira, pertinho de Arraial do Cabo.",
-  fundo: null,
-  logoNoTopo: false,
+  destaques: ["Pix ou cartão", "Voucher digital da reserva", "Reserva direta, sem intermediários"],
+  fotos: [],
+  mostrarSuites: true,
   corCabecalho: "#06241f",
   corFaixa: "#000b0c",
   corDestaque: "#ecb44c",
@@ -88,6 +92,7 @@ export const marcaPadrao: Marca = {
 
 export type Aparencia = {
   marca: Marca;
+  fundoAnimado: boolean; // fundo animado da lagoa em todo o site
   tema: IdTema;
   cores: CoresPersonalizadas;
   fonteTitulo: "playfair" | "cormorant" | "tema";
@@ -105,6 +110,7 @@ const secao = (id: IdSecao, titulo: string, descricao = "", ativo = true): Confi
 
 export const aparenciaPadrao: Aparencia = {
   marca: marcaPadrao,
+  fundoAnimado: true,
   tema: "natural",
   cores: {},
   fonteTitulo: "tema",
@@ -141,7 +147,7 @@ export function mesclarAparencia(a: Partial<Aparencia> | undefined): Aparencia {
   const secoes = Array.isArray(a.secoes) ? a.secoes.filter((s) => s.id in SECOES) : base.secoes;
   // Seções novas (versões futuras) entram no fim, desativadas.
   for (const s of base.secoes) if (!secoes.some((x) => x.id === s.id)) secoes.push({ ...s, ativo: false });
-  return { ...base, ...a, cores: { ...(a.cores ?? {}) }, hero: { ...base.hero, ...(a.hero ?? {}) }, marca: { ...base.marca, ...(a.marca ?? {}), menu: Array.isArray(a.marca?.menu) ? a.marca.menu : base.marca.menu }, sobre: { ...base.sobre, ...(a.sobre ?? {}) }, cta: { ...base.cta, ...(a.cta ?? {}) }, secoes, instagramPosts: a.instagramPosts ?? [] };
+  return { ...base, ...a, cores: { ...(a.cores ?? {}) }, hero: { ...base.hero, ...(a.hero ?? {}) }, marca: { ...base.marca, ...(a.marca ?? {}), menu: Array.isArray(a.marca?.menu) ? a.marca.menu : base.marca.menu, destaques: Array.isArray(a.marca?.destaques) ? a.marca.destaques : base.marca.destaques, fotos: Array.isArray(a.marca?.fotos) ? a.marca.fotos : base.marca.fotos }, sobre: { ...base.sobre, ...(a.sobre ?? {}) }, cta: { ...base.cta, ...(a.cta ?? {}) }, secoes, instagramPosts: a.instagramPosts ?? [] };
 }
 
 export type EstadoAparencia = { publicada: Aparencia; rascunho: Aparencia; publicadaEm: string | null };

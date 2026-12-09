@@ -45,7 +45,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const fx = FONTES[ap.fonteTexto === "tema" ? tema.fonteTexto : ap.fonteTexto];
   const css = `:root{${cssDosTokens(tokens)}--fonte-titulo:${ft};--fonte-texto:${fx};color-scheme:${tema.modo === "escuro" ? "dark" : "light"}}`;
   return (
-    <html lang="pt-BR" data-tema={tema.id} className={`${playfair.variable} ${cormorant.variable} ${inter.variable} ${manrope.variable} h-full antialiased`}>
+    <html lang="pt-BR" data-tema={tema.id} data-modo={tema.modo} className={`${playfair.variable} ${cormorant.variable} ${inter.variable} ${manrope.variable} h-full antialiased`}>
       <head>
         <style dangerouslySetInnerHTML={{ __html: css }} />
       </head>

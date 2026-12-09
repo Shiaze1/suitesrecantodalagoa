@@ -126,16 +126,19 @@ export async function salvarRascunhoAparencia(_: Estado, fd: FormData): Promise<
       nome: txt(fd, "marca_nome", 80), subtitulo: txt(fd, "marca_subtitulo", 80), logo: um("marca_logo"),
       menu, botao: txt(fd, "marca_botao", 30), botaoLink: link(txt(fd, "marca_botao_link", 300) || "/disponibilidade"),
       faixaAtiva: marcado(fd, "marca_faixa_ativa"), faixaDestaque: txt(fd, "marca_faixa_destaque", 80), faixaTexto: txt(fd, "marca_faixa_texto", 300),
-      titulo: txt(fd, "marca_titulo", 120), texto: txt(fd, "marca_texto", 300), fundo: um("marca_fundo"), logoNoTopo: marcado(fd, "marca_logo_topo"),
+      selo: txt(fd, "marca_selo", 60), titulo: txt(fd, "marca_titulo", 120), texto: txt(fd, "marca_texto", 300),
+      destaques: txt(fd, "marca_destaques", 600).split("\n").map((l) => l.trim().slice(0, 50)).filter(Boolean).slice(0, 5),
+      fotos: ids(txt(fd, "marca_fotos")).slice(0, 8), mostrarSuites: marcado(fd, "marca_mostrar_suites"),
       corCabecalho: hex("marca_cor_cabecalho", "#06241f"), corFaixa: hex("marca_cor_faixa", "#000b0c"), corDestaque: hex("marca_cor_destaque", "#ecb44c"),
     };
-    await midiasExistem([marca.logo, marca.fundo].filter((x): x is number => !!x), "imagem");
+    await midiasExistem([...(marca.logo ? [marca.logo] : []), ...marca.fotos], "imagem");
     const fT = txt(fd, "fonte_titulo"), fX = txt(fd, "fonte_texto");
     const rascunho: Aparencia = mesclarAparencia({
       tema, cores, hero, secoes, marca,
       fonteTitulo: (["playfair", "cormorant"].includes(fT) ? fT : "tema") as Aparencia["fonteTitulo"],
       fonteTexto: (["inter", "manrope"].includes(fX) ? fX : "tema") as Aparencia["fonteTexto"],
       cabecalhoTransparente: marcado(fd, "cabecalho_transparente"),
+      fundoAnimado: marcado(fd, "fundo_animado"),
       sobre: { titulo: txt(fd, "sobre_titulo", 100), texto: txt(fd, "sobre_texto", 5000), midias: sobreMidias, proprietarios: txt(fd, "sobre_proprietarios", 1000) },
       cta: { titulo: txt(fd, "cta_titulo", 120), texto: txt(fd, "cta_texto", 300), botao: txt(fd, "cta_botao", 40) || "Consultar disponibilidade" },
       rodapeTexto: txt(fd, "rodape_texto", 500),
