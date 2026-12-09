@@ -179,3 +179,4 @@ test("check-in exige reserva confirmada e data; check-out manda suíte para limp
   const ci2 = await realizarCheckin(db, (b as { id: number }).id, { usuario: "recepção", documentoConferido: true, hospedesConfirmados: 2, observacoes: "" });
   assert.equal(ci2.ok, false);
 });
+

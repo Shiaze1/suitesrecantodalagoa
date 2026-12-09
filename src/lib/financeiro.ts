@@ -3,7 +3,7 @@ import { auditar, SISTEMA } from "./auditoria";
 import { banco, obterConfigReservas } from "./db";
 import { ambiente, enderecoSite } from "./env";
 import { agoraISO, executar, todas, uma } from "./motor/bd";
-import { aplicarDetalhe, criarPagamentoPendente, falharCobranca, pagamentosDaReserva, registrarCobranca, type Efeito, type Estornador, type Metodo, type Pagamento } from "./motor/pagamentos";
+import { aplicarDetalhe, criarPagamentoPendente, falharCobranca, pagamentosDaReserva, registrarCobranca, registrarPagamentoManual, solicitarEstorno, type Efeito, type Estornador, type Metodo, type Pagamento } from "./motor/pagamentos";
 import { buscarReserva } from "./motor/reservas";
 import { notificar } from "./notificacoes";
 import { contaRecebedoraEsperada, ErroPagamento, provedor, simularAprovacao, type DetalheCobranca } from "./pagamento";
@@ -178,6 +178,20 @@ export async function conciliar(limite = 50) {
     saida.push(`${velhas.length} cobrança(s) expirada(s)`);
   }
   return saida;
+}
+
+// Pagamento recebido fora do site (dinheiro, Pix direto, maquininha…), lançado no painel.
+export async function lancarPagamentoManual(d: Parameters<typeof registrarPagamentoManual>[1]) {
+  const efeitos = await registrarPagamentoManual(await banco(), d);
+  await processarEfeitos(efeitos);
+  return efeitos;
+}
+
+// Estorno pelo painel: online via provedor (idempotente) ou registro de devolução manual.
+export async function estornarPagamento(pagamentoId: number, valor: number, motivo: string, por: string) {
+  const r = await solicitarEstorno(await banco(), { pagamentoId, valor, motivo, por, estornar: await estornador() });
+  if (r.ok) await auditar({ tipo: "usuario", nome: por }, "pagamento.estorno_solicitado", `pagamento ${pagamentoId}`, undefined, { valor, motivo });
+  return r;
 }
 
 export type { Metodo };
