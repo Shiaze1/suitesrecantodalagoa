@@ -1,0 +1,43 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Projeta Suítes Recanto da Lagoa — recursos EXCLUSIVOS. Nunca aponte para recursos do Viagens Certas
+  // (worker "passagens", banco "passagens", bucket "passagens-imagens"): scripts/guarda-recursos.mjs bloqueia.
+  "name": "suites-recanto-da-lagoa",
+  "main": "worker.ts",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "placement": { "mode": "smart" },
+  // ENDERECO_SITE: endereço gratuito da Cloudflare até haver domínio próprio (trocar aqui depois do registro).
+  "vars": { "AMBIENTE": "producao", "FUSO_COMERCIAL": "America/Sao_Paulo", "ENDERECO_SITE": "https://suites-recanto-da-lagoa.vinicius-colin26.workers.dev" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "suites-recanto-da-lagoa-db",
+      "database_id": "49db2694-c544-4410-9b63-59becef1007e",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [{ "binding": "MIDIA", "bucket_name": "suites-recanto-da-lagoa-media" }],
+  // A cada 15 minutos: expira bloqueios vencidos, concilia pagamentos e envia lembretes (idempotente).
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "observability": { "enabled": true },
+  "env": {
+    "staging": {
+      "name": "suites-recanto-da-lagoa-staging",
+      "vars": { "AMBIENTE": "homologacao", "FUSO_COMERCIAL": "America/Sao_Paulo" },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "suites-recanto-da-lagoa-db-staging",
+          "database_id": "00000000-0000-0000-0000-000000000000",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "r2_buckets": [{ "binding": "MIDIA", "bucket_name": "suites-recanto-da-lagoa-media-staging" }],
+      "triggers": { "crons": ["*/15 * * * *"] }
+    }
+  }
+}
